@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///Users/simranjobanputra/ray-profile-goals.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray — Profile by Goal</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #111;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 56px 40px 80px;
+  gap: 48px;
+}
+
+.phone-wrap { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.phone-label { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #444; }
+
+.phone {
+  width: 390px; height: 844px;
+  background: #F2ECE5;
+  border-radius: 48px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.65);
+}
+
+/* Status bar */
+.sb { display: flex; justify-content: space-between; align-items: center; padding: 14px 30px 0; height: 50px; }
+.st { font-size: 15px; font-weight: 600; color: #1C1714; letter-spacing: -0.3px; }
+.si { display: flex; gap: 6px; align-items: center; }
+
+/* Nav */
+.nb { display: flex; align-items: center; justify-content: space-between; padding: 8px 24px 10px; }
+.nt { font-size: 28px; font-weight: 700; color: #1C1714; letter-spacing: -0.6px; }
+.ng { width: 34px; height: 34px; background: #E8E2DB; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+/* Scroll */
+.scroll {
+  overflow-y: auto;
+  height: calc(844px - 50px - 58px - 83px);
+  padding: 4px 20px 40px;
+}
+.scroll::-webkit-scrollbar { display: none; }
+
+/* Avatar */
+.av-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.av { width: 48px; height: 48px; border-radius: 50%; background: #E45A3C; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: #fff; flex-shrink: 0; }
+
+/* Cards */
+.card { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+
+/* Section label */
+.slb { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.slb-txt { font-size: 9px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #C5BDB6; }
+.slb-act { font-size: 11px; font-weight: 600; color: #E45A3C; }
+
+/* Hairline divider */
+.hdiv { height: 1px; background: rgba(28,23,20,0.07); margin: 16px 0; }
+
+/* ── STAT BADGES (hero, for consistency) ── */
+.badge-trio {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.badge {
+  background: #F8F5F2;
+  border-radius: 14px;
+  padding: 12px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.badge-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1C1714;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.badge-num.orange { color: #E45A3C; }
+.badge-unit {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #ABA39B;
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* ── Mini stat badges (minimized, for weight loss / strength) ── */
+.badge-mini-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.badge-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #F8F5F2;
+  border-radius: 20px;
+  padding: 4px 9px;
+}
+.badge-mini-num { font-size: 12px; font-weight: 800; color: #1C1714; }
+.badge-mini-num.orange { color: #E45A3C; }
+.badge-mini-lbl { font-size: 10px; font-weight: 500; color: #ABA39B; }
+
+/* Arc */
+.arc  { display: flex; gap: 4px; align-items: stretch; }
+.ag   { display: flex; flex-direction: column; gap: 4px; }
+.aws  { display: flex; gap: 3px; }
+.aw   { border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+.aw.done-l { background: #EDE7E0; color: #C5BDB6; }
+.aw.cur-l  { background: #E45A3C; color: #fff; box-shadow: 0 0 0 2px rgba(228,90,60,0.25); }
+.aw.up-l   { background: #F2ECE5; color: #D5CEC8; }
+.aw.rst-l  { background: #EAF0EE; color: #7AA89A; }
+.asep      { width: 1px; align-self: stretch; margin: 0 2px; margin-bottom: 15px; background: #EDE7E0; border-radius: 1px; }
+.alb       { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+
+/* Trend badge */
+.trend-badge { display: inline-flex; align-items: center; gap: 3px; background: #EDFAF0; border-radius: 20px; padding: 3px 8px; }
+.trend-txt   { font-size: 10px; font-weight: 700; color: #2E8C50; }
+
+/* Week row */
+.wrow { display: flex; gap: 3px; }
+.wdc  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wlb  { font-size: 9px; font-weight: 700; color: #C5BDB6; text-transform: uppercase; }
+.wlb.t { color: #E45A3C; }
+.wp   { display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+.wt   { font-size: 8px; font-weight: 600; color: #C5BDB6; text-align: center; }
+.wt.d { color: #1C1714; }
+.wt.t { color: #E45A3C; }
+
+/* Full grid */
+.grid-hdrs { display: flex; padding-left: 28px; margin-bottom: 6px; justify-content: space-between; padding-right: 2px; }
+.gh { font-size: 8px; font-weight: 700; color: #C5BDB6; width: 22px; text-align: center; }
+.act-grid { display: flex; flex-direction: column; gap: 4px; }
+.agr  { display: flex; align-items: center; gap: 4px; }
+.awl  { font-size: 8px; font-weight: 600; color: #D5CEC8; width: 24px; text-align: right; flex-shrink: 0; }
+.ads  { display: flex; gap: 4px; }
+.ad   { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
+
+/* Narrative program */
+.prog-narrative { padding: 4px 2px; margin-bottom: 14px; }
+.prog-phase-title { font-size: 26px; font-weight: 800; color: #1C1714; letter-spacing: -0.8px; line-height: 1; margin-bottom: 3px; }
+.prog-phase-meta  { font-size: 12px; color: #ABA39B; margin-bottom: 12px; font-weight: 500; }
+.prog-phase-desc  { font-size: 12px; color: #ABA39B; line-height: 1.6; margin-bottom: 14px; }
+.prog-bar-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.prog-bar-lbl { font-size: 10px; color: #C5BDB6; font-weight: 600; letter-spacing: 0.2px; }
+.prog-bar-val { font-size: 11px; font-weight: 700; color: #ABA39B; }
+.prog-track { height: 3px; background: #EDE7E0; border-radius: 2px; overflow: hidden; }
+.prog-fill  { height: 100%; width: 50%; background: #E45A3C; border-radius: 2px; }
+
+/* Mini grid */
+.mini-grid-row { display: flex; gap: 3px; align-items: center; margin-bottom: 3px; }
+.mini-wl { font-size: 7.5px; font-weight: 600; color: #D5CEC8; width: 22px; text-align: right; flex-shrink: 0; }
+.mini-days { display: flex; gap: 3px; }
+.mini-day { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; }
+
+/* Mini activity (consistency) — tappable */
+#mini-a-con {
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+  margin: 0 -4px;
+  transition: background 0.15s;
+}
+#mini-a-con:hover  { background: #FAFAF9; }
+#mini-a-con:active { background: #F5F3F0; }
+
+/* Mini activity (weight loss) — tappable */
+#mini-a-wl {
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 10px 10px 8px;
+  margin: 0 -4px;
+  transition: background 0.15s;
+}
+#mini-a-wl:hover  { background: #FAFAF9; }
+#mini-a-wl:active { background: #F5F3F0; }
+
+/* Scroll target highlight */
+@keyframes pulse-section {
+  0%   { background: rgba(228,90,60,0.06); }
+  100% { background: transparent; }
+}
+.highlight-section { animation: pulse-section 1s ease-out forwards; border-radius: 12px; }
+
+/* Tab bar */
+.tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 83px; background: rgba(242,236,229,0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(0,0,0,0.05); display: flex; align-items: flex-start; justify-content: space-around; padding: 12px 8px 0; }
+.ti  { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.tic { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.tl  { font-size: 9px; font-weight: 600; color: #C5BDB6; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     PHONE 1 — CONSISTENCY GOAL
+     Badges are the hero. Activity grid = progress.
+═══════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="phone-label">Consistency Goal</div>
+  <div class="phone" id="phone-con">
+
+    <div class="sb">
+      <span class="st">9:41</span>
+      <div class="si">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="#1C1714"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1C1714" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1714"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1714" fill-opacity=".4"></path></svg>
+      </div>
+    </div>
+
+    <div class="nb">
+      <div class="nt">Profile</div>
+      <div class="ng"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="#ABA39B" stroke-width="1.5"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M11.66 4.34l-1.41 1.41M4.34 11.66l-1.41 1.41" stroke="#ABA39B" stroke-width="1.5" stroke-linecap="round"></path></svg></div>
+    </div>
+
+    <div class="scroll" id="scroll-con">
+
+      <!-- Avatar -->
+      <div class="av-row">
+        <div class="av">R</div>
+        <div style="flex:1;">
+          <div style="font-size:18px;font-weight:700;color:#1C1714;letter-spacing:-0.3px;">Ray</div>
+          <div style="font-size:11px;color:#ABA39B;margin-top:2px;">Consistency · since Jan 2026</div>
+        </div>
+      </div>
+
+      <!-- ── PROGRESS CARD (hero badges) ── -->
+      <div class="card" style="padding:16px 16px 6px;">
+
+        <div class="slb">
+          <div class="slb-txt">Progress</div>
+        </div>
+
+        <!-- BIG STAT BADGES -->
+        <div class="badge-trio">
+          <div class="badge">
+            <div class="badge-num orange">6</div>
+            <div class="badge-unit">Day<br>Streak</div>
+          </div>
+          <div class="badge">
+            <div class="badge-num">12</div>
+            <div class="badge-unit">Wks<br>Active</div>
+          </div>
+          <div class="badge">
+            <div class="badge-num">83</div>
+            <div class="badge-unit">Total<br>Workouts</div>
+          </div>
+        </div>
+
+        <!-- Hairline inside card -->
+        <div style="height:1px;background:#F2ECE5;margin:0 -16px 0;"></div>
+
+        <!-- Mini activity (tappable) -->
+        <div id="mini-a-con">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#C5BDB6;">Activity</div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#C5BDB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+          <div id="mini-grid-con"><div class="mini-grid-row"><div class="mini-wl">W9</div><div class="mini-days"><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div></div></div><div class="mini-grid-row"><div class="mini-wl">W10</div><div class="mini-days"><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div></div></div><div class="mini-grid-row"><div class="mini-wl">W11</div><div class="mini-days"><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div></div></div><div class="mini-grid-row"><div class="mini-wl">W12</div><div class="mini-days"><div class="mini-day" style="background: rgb(28, 23, 20);"></div><div class="mini-day" style="background: rgb(28, 23, 20);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(228, 90, 60);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div></div></div></div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;padding:6px 0 4px;">
+            <span style="font-size:10px;color:#C5BDB6;font-weight:600;">See all 12 weeks</span>
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l.01 8M2 6l3 3 3-3" stroke="#C5BDB6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+
+      </div><!-- end progress card -->
+
+      <!-- ── PROGRAM ── -->
+      <div class="hdiv"></div>
+
+      <div class="prog-narrative">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <div>
+            <div class="prog-phase-title">Build Phase</div>
+            <div class="prog-phase-meta">Week 3 of 6 · Consistency · Cycle 1</div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:#E45A3C;margin-top:4px;cursor:pointer;">Edit →</div>
+        </div>
+        <div class="prog-phase-desc">You're building a habit that lasts. 3 sessions a week is your target — keep showing up and the results follow.</div>
+        <div style="background:#fff;border-radius:14px;padding:10px 12px 8px;margin-bottom:14px;">
+          <div class="arc">
+            <div class="ag" style="flex:2">
+              <div class="aws">
+                <div class="aw done-l" style="flex:1;height:28px;border-radius:8px 5px 5px 8px;"></div>
+                <div class="aw done-l" style="flex:1;height:28px;border-radius:5px;"></div>
+              </div>
+              <div class="alb" style="color:#C5BDB6;margin-top:3px;">Ramp</div>
+            </div>
+            <div class="asep"></div>
+            <div class="ag" style="flex:3">
+              <div class="aws">
+                <div class="aw cur-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">3</div>
+                <div class="aw up-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">4</div>
+                <div class="aw up-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">5</div>
+              </div>
+              <div class="alb" style="color:#E45A3C;margin-top:3px;">Build</div>
+            </div>
+            <div class="asep"></div>
+            <div class="ag" style="flex:1">
+              <div class="aws">
+                <div class="aw rst-l" style="flex:1;height:28px;border-radius:5px 8px 8px 5px;font-size:9px;">6</div>
+              </div>
+              <div class="alb" style="color:#7AA89A;margin-top:3px;">Reset</div>
+            </div>
+          </div>
+        </div>
+        <div class="prog-bar-row">
+          <div class="prog-bar-lbl">9 of 18 sessions this cycle</div>
+          <div class="prog-bar-val">50%</div>
+        </div>
+        <div class="prog-track"><div class="prog-fill"></div></div>
+      </div>
+
+      <!-- ── THIS WEEK ── -->
+      <div class="hdiv"></div>
+      <div class="card">
+        <div class="slb">
+          <div class="slb-txt">This Week</div>
+          <div class="slb-act">Schedule →</div>
+        </div>
+        <div class="wrow">
+          <div class="wdc"><div class="wlb">M</div><div class="wp" style="width:36px;height:36px;background:#1C1714;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt d">Full</div></div>
+          <div class="wdc"><div class="wlb">T</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+          <div class="wdc"><div class="wlb">W</div><div class="wp" style="width:36px;height:36px;background:#1C1714;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt d">Run</div></div>
+          <div class="wdc"><div class="wlb">T</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+          <div class="wdc"><div class="wlb t">F</div><div class="wp" style="width:36px;height:36px;background:#E45A3C;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt t">Full</div></div>
+          <div class="wdc"><div class="wlb">S</div><div class="wp" style="width:36px;height:36px;background:#F2ECE5;margin:3px 0;"></div><div class="wt">Walk</div></div>
+          <div class="wdc"><div class="wlb">S</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+        </div>
+      </div>
+
+      <!-- ── FULL ACTIVITY (scroll target) ── -->
+      <div class="hdiv"></div>
+      <div id="full-activity-con">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ABA39B;">Activity · 12 Weeks</div>
+          <div style="font-size:10px;color:#ABA39B;font-weight:500;">83 workouts</div>
+        </div>
+        <div class="grid-hdrs">
+          <div class="gh">M</div><div class="gh">T</div><div class="gh">W</div>
+          <div class="gh">T</div><div class="gh">F</div><div class="gh">S</div><div class="gh">S</div>
+        </div>
+        <div class="act-grid" id="full-grid-con"><div class="agr"><div class="awl">W1</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W2</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W3</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W4</div><div class="ads"><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W5</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W6</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W7</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W8</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W9</div><div class="ads"><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W10</div><div class="ads"><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W11</div><div class="ads"><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W12</div><div class="ads"><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(228, 90, 60);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div></div>
+      </div>
+
+    </div><!-- end scroll -->
+
+    <!-- Tab bar -->
+    <div class="tabbar">
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tl">Home</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tl">Schedule</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tl">Workout</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tl" style="color:#1C1714;">Profile</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     PHONE 2 — WEIGHT LOSS GOAL
+     Badges minimized. lbs lost is the hero.
+═══════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="phone-label">Weight Loss Goal</div>
+  <div class="phone" id="phone-wl">
+
+    <div class="sb">
+      <span class="st">9:41</span>
+      <div class="si">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="#1C1714"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1C1714" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1714"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1714" fill-opacity=".4"></path></svg>
+      </div>
+    </div>
+
+    <div class="nb">
+      <div class="nt">Profile</div>
+      <div class="ng"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="#ABA39B" stroke-width="1.5"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M11.66 4.34l-1.41 1.41M4.34 11.66l-1.41 1.41" stroke="#ABA39B" stroke-width="1.5" stroke-linecap="round"></path></svg></div>
+    </div>
+
+    <div class="scroll" id="scroll-wl">
+
+      <!-- Avatar -->
+      <div class="av-row">
+        <div class="av">R</div>
+        <div style="flex:1;">
+          <div style="font-size:18px;font-weight:700;color:#1C1714;letter-spacing:-0.3px;">Ray</div>
+          <div style="font-size:11px;color:#ABA39B;margin-top:2px;">Weight Loss · 12 wks active</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;">
+          <div style="font-size:18px;font-weight:800;color:#E45A3C;letter-spacing:-0.8px;line-height:1;">6</div>
+          <div style="font-size:9px;font-weight:700;color:#C5BDB6;letter-spacing:0.5px;text-transform:uppercase;">day streak</div>
+        </div>
+      </div>
+
+      <!-- ── PROGRESS CARD (hero = weight metric) ── -->
+      <div class="card" style="padding:16px 16px 6px;">
+
+        <div class="slb">
+          <div class="slb-txt">Weight Lost</div>
+          <div class="trend-badge">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1L4 6L7 1" stroke="#2E8C50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="trend-txt">−0.4 lbs this wk</div>
+          </div>
+        </div>
+
+        <!-- Hero number -->
+        <div style="font-size:48px;font-weight:800;color:#1C1714;letter-spacing:-2px;line-height:1;margin-bottom:2px;">−8.4<span style="font-size:20px;font-weight:400;color:#ABA39B;letter-spacing:0;"> lbs</span></div>
+        <div style="font-size:12px;color:#ABA39B;margin-bottom:14px;">194.8 → 186.4 lbs · since Week 1</div>
+
+        <!-- Weight chart -->
+        <svg width="100%" height="60" viewBox="0 0 350 60" fill="none" preserveAspectRatio="none">
+          <path d="M0,6 32,14 64,20 96,23 128,26 160,20 192,24 224,31 256,37 288,40 320,44 350,46 350,60 0,60Z" fill="#1C1714" opacity="0.04"></path>
+          <polyline points="0,6 32,14 64,20 96,23 128,26 160,20 192,24 224,31 256,37 288,40 320,44 350,46" stroke="#1C1714" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"></polyline>
+          <circle cx="0" cy="6" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="32" cy="14" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="64" cy="20" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="96" cy="23" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="128" cy="26" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="160" cy="20" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="192" cy="24" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="224" cy="31" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="256" cy="37" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="288" cy="40" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="320" cy="44" r="2.5" fill="#E0D8D0"></circle>
+          <circle cx="350" cy="46" r="4.5" fill="#E45A3C"></circle>
+          <circle cx="350" cy="46" r="8" fill="#E45A3C" opacity="0.15"></circle>
+        </svg>
+        <div style="display:flex;justify-content:space-between;margin-top:5px;margin-bottom:10px;">
+          <span style="font-size:8px;color:#C5BDB6;font-weight:600;">W1</span>
+          <span style="font-size:8px;color:#C5BDB6;font-weight:600;">W4</span>
+          <span style="font-size:8px;color:#C5BDB6;font-weight:600;">W7</span>
+          <span style="font-size:8px;color:#C5BDB6;font-weight:600;">W10</span>
+          <span style="font-size:8px;color:#1C1714;font-weight:700;">Now</span>
+        </div>
+
+        <!-- Apple Health tag -->
+        <div style="display:inline-flex;align-items:center;gap:4px;background:#F9F5F1;border-radius:20px;padding:3px 8px 3px 6px;margin-bottom:14px;">
+          <svg width="12" height="11" viewBox="0 0 12 11" fill="none"><path d="M6 10S1 6.5 1 3.5C1 2 2.5 1 4 1.5c.8.3 1.5.8 2 1.5.5-.7 1.2-1.2 2-1.5C9.5 1 11 2 11 3.5 11 6.5 6 10 6 10z" fill="#FF3B5C"></path></svg>
+          <span style="font-size:10px;color:#ABA39B;font-weight:500;">Via Apple Health</span>
+        </div>
+
+        <!-- ── MINIMIZED BADGES ── -->
+        <div class="badge-mini-row">
+          <div class="badge-mini">
+            <span class="badge-mini-num orange">6</span>
+            <span class="badge-mini-lbl">day streak</span>
+          </div>
+          <div class="badge-mini">
+            <span class="badge-mini-num">12</span>
+            <span class="badge-mini-lbl">wks active</span>
+          </div>
+          <div class="badge-mini">
+            <span class="badge-mini-num">83</span>
+            <span class="badge-mini-lbl">workouts</span>
+          </div>
+        </div>
+
+        <!-- Hairline inside card -->
+        <div style="height:1px;background:#F2ECE5;margin:0 -16px 0;"></div>
+
+        <!-- Mini activity (tappable) -->
+        <div id="mini-a-wl">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+            <div style="font-size:9px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#C5BDB6;">Activity</div>
+            <div style="display:flex;align-items:center;gap:4px;">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#C5BDB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+          <div id="mini-grid-wl"><div class="mini-grid-row"><div class="mini-wl">W9</div><div class="mini-days"><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div></div></div><div class="mini-grid-row"><div class="mini-wl">W10</div><div class="mini-days"><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div></div></div><div class="mini-grid-row"><div class="mini-wl">W11</div><div class="mini-days"><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(160, 152, 144);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div></div></div><div class="mini-grid-row"><div class="mini-wl">W12</div><div class="mini-days"><div class="mini-day" style="background: rgb(28, 23, 20);"></div><div class="mini-day" style="background: rgb(28, 23, 20);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(228, 90, 60);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div><div class="mini-day" style="background: rgb(242, 236, 229);"></div></div></div></div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;padding:6px 0 4px;">
+            <span style="font-size:10px;color:#C5BDB6;font-weight:600;">See all 12 weeks</span>
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l.01 8M2 6l3 3 3-3" stroke="#C5BDB6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+
+      </div><!-- end progress card -->
+
+      <!-- ── PROGRAM ── -->
+      <div class="hdiv"></div>
+
+      <div class="prog-narrative">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+          <div>
+            <div class="prog-phase-title">Build Phase</div>
+            <div class="prog-phase-meta">Week 3 of 6 · Weight Loss · Cycle 1</div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:#E45A3C;margin-top:4px;cursor:pointer;">Edit →</div>
+        </div>
+        <div class="prog-phase-desc">Consistency is your edge right now. Every session keeps your metabolism moving — the scale will follow.</div>
+        <div style="background:#fff;border-radius:14px;padding:10px 12px 8px;margin-bottom:14px;">
+          <div class="arc">
+            <div class="ag" style="flex:2">
+              <div class="aws">
+                <div class="aw done-l" style="flex:1;height:28px;border-radius:8px 5px 5px 8px;"></div>
+                <div class="aw done-l" style="flex:1;height:28px;border-radius:5px;"></div>
+              </div>
+              <div class="alb" style="color:#C5BDB6;margin-top:3px;">Ramp</div>
+            </div>
+            <div class="asep"></div>
+            <div class="ag" style="flex:3">
+              <div class="aws">
+                <div class="aw cur-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">3</div>
+                <div class="aw up-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">4</div>
+                <div class="aw up-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">5</div>
+              </div>
+              <div class="alb" style="color:#E45A3C;margin-top:3px;">Build</div>
+            </div>
+            <div class="asep"></div>
+            <div class="ag" style="flex:1">
+              <div class="aws">
+                <div class="aw rst-l" style="flex:1;height:28px;border-radius:5px 8px 8px 5px;font-size:9px;">6</div>
+              </div>
+              <div class="alb" style="color:#7AA89A;margin-top:3px;">Reset</div>
+            </div>
+          </div>
+        </div>
+        <div class="prog-bar-row">
+          <div class="prog-bar-lbl">9 of 18 workouts this cycle</div>
+          <div class="prog-bar-val">50%</div>
+        </div>
+        <div class="prog-track"><div class="prog-fill"></div></div>
+      </div>
+
+      <!-- ── THIS WEEK ── -->
+      <div class="hdiv"></div>
+      <div class="card">
+        <div class="slb">
+          <div class="slb-txt">This Week</div>
+          <div class="slb-act">Schedule →</div>
+        </div>
+        <div class="wrow">
+          <div class="wdc"><div class="wlb">M</div><div class="wp" style="width:36px;height:36px;background:#1C1714;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt d">Full</div></div>
+          <div class="wdc"><div class="wlb">T</div><div class="wp" style="width:36px;height:36px;background:#1C1714;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt d">Cardio</div></div>
+          <div class="wdc"><div class="wlb">W</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+          <div class="wdc"><div class="wlb t">T</div><div class="wp" style="width:36px;height:36px;background:#E45A3C;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt t">Full</div></div>
+          <div class="wdc"><div class="wlb">F</div><div class="wp" style="width:36px;height:36px;background:#F2ECE5;margin:3px 0;"></div><div class="wt">HIIT</div></div>
+          <div class="wdc"><div class="wlb">S</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+          <div class="wdc"><div class="wlb">S</div><div class="wp" style="width:36px;height:36px;background:#F2ECE5;margin:3px 0;"></div><div class="wt">Walk</div></div>
+        </div>
+      </div>
+
+      <!-- ── FULL ACTIVITY (scroll target) ── -->
+      <div class="hdiv"></div>
+      <div id="full-activity-wl">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ABA39B;">Activity · 12 Weeks</div>
+          <div style="font-size:10px;color:#ABA39B;font-weight:500;">83 workouts</div>
+        </div>
+        <div class="grid-hdrs">
+          <div class="gh">M</div><div class="gh">T</div><div class="gh">W</div>
+          <div class="gh">T</div><div class="gh">F</div><div class="gh">S</div><div class="gh">S</div>
+        </div>
+        <div class="act-grid" id="full-grid-wl"><div class="agr"><div class="awl">W1</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W2</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W3</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W4</div><div class="ads"><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W5</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W6</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W7</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W8</div><div class="ads"><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W9</div><div class="ads"><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="agr"><div class="awl">W10</div><div class="ads"><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W11</div><div class="ads"><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div><div class="agr"><div class="awl">W12</div><div class="ads"><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(28, 23, 20);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(228, 90, 60);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div><div class="ad" style="background: rgb(242, 236, 229);"></div></div></div></div>
+      </div>
+
+    </div><!-- end scroll -->
+
+    <!-- Tab bar -->
+    <div class="tabbar">
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tl">Home</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tl">Schedule</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tl">Workout</div></div>
+      <div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tl" style="color:#1C1714;">Profile</div></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const allWeeks = [
+  [1,1,0,1,1,0,1],[1,0,1,1,1,0,0],[1,1,0,1,0,0,1],[0,1,0,1,1,0,0],
+  [1,1,0,0,1,0,1],[1,0,1,1,1,0,0],[1,1,0,1,0,0,0],[1,1,0,1,1,0,0],
+  [0,1,0,1,1,0,1],[1,1,0,1,0,1,0],[1,1,0,1,1,0,0],[1,1,0,-1,0,0,0]
+];
+const miniWkLabels = ['W9','W10','W11','W12'];
+
+function buildMiniGrid(containerId) {
+  const container = document.getElementById(containerId);
+  const miniWeeks = allWeeks.slice(-4);
+  miniWeeks.forEach((week, wi) => {
+    const row = document.createElement('div');
+    row.className = 'mini-grid-row';
+    const lbl = document.createElement('div');
+    lbl.className = 'mini-wl';
+    lbl.textContent = miniWkLabels[wi];
+    row.appendChild(lbl);
+    const days = document.createElement('div');
+    days.className = 'mini-days';
+    week.forEach(v => {
+      const d = document.createElement('div');
+      d.className = 'mini-day';
+      if (v === -1)     d.style.background = '#E45A3C';
+      else if (v === 1) d.style.background = wi < 3 ? '#A09890' : '#1C1714';
+      else              d.style.background = '#F2ECE5';
+      days.appendChild(d);
+    });
+    row.appendChild(days);
+    container.appendChild(row);
+  });
+}
+
+function buildFullGrid(containerId) {
+  const grid = document.getElementById(containerId);
+  allWeeks.forEach((week, wi) => {
+    const row = document.createElement('div'); row.className = 'agr';
+    const lbl = document.createElement('div'); lbl.className = 'awl';
+    lbl.textContent = `W${wi+1}`; row.appendChild(lbl);
+    const days = document.createElement('div'); days.className = 'ads';
+    week.forEach(v => {
+      const d = document.createElement('div'); d.className = 'ad';
+      if (v === -1)     d.style.background = '#E45A3C';
+      else if (v === 1) d.style.background = wi < 9 ? '#8A847F' : '#1C1714';
+      else              d.style.background = '#F2ECE5';
+      days.appendChild(d);
+    });
+    row.appendChild(days); grid.appendChild(row);
+  });
+}
+
+function bindMiniScroll(miniId, scrollId, targetId) {
+  document.getElementById(miniId).addEventListener('click', () => {
+    const scrollEl = document.getElementById(scrollId);
+    const target   = document.getElementById(targetId);
+    const offset   = target.offsetTop - scrollEl.offsetTop - 16;
+    scrollEl.scrollTo({ top: offset, behavior: 'smooth' });
+    setTimeout(() => {
+      target.classList.add('highlight-section');
+      setTimeout(() => target.classList.remove('highlight-section'), 1000);
+    }, 450);
+  });
+}
+
+buildMiniGrid('mini-grid-con');
+buildMiniGrid('mini-grid-wl');
+buildFullGrid('full-grid-con');
+buildFullGrid('full-grid-wl');
+
+bindMiniScroll('mini-a-con', 'scroll-con', 'full-activity-con');
+bindMiniScroll('mini-a-wl',  'scroll-wl',  'full-activity-wl');
+</script>
+
+
+
+</body></html>

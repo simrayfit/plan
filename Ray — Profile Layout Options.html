@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///Users/simranjobanputra/ray-profile-layouts.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray — Profile Layout Options</title>
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #111;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 56px 48px 80px;
+  gap: 40px;
+}
+
+/* ═══════════════ PHONE ═══════════════ */
+.phone-wrap { display: flex; flex-direction: column; gap: 14px; align-items: center; flex-shrink: 0; }
+.opt-label  { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #444; }
+.opt-desc   { font-size: 10.5px; color: #3a3a3a; line-height: 1.55; text-align: center; max-width: 320px; }
+
+.phone {
+  width: 390px; height: 844px;
+  background: #F2ECE5;
+  border-radius: 48px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.65);
+  flex-shrink: 0;
+}
+
+/* ═══════════════ SHARED ═══════════════ */
+.status-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 30px 0; height: 50px; }
+.status-time { font-size: 15px; font-weight: 600; color: #1C1714; letter-spacing: -0.3px; }
+.status-icons { display: flex; gap: 6px; align-items: center; }
+
+.nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 24px 10px; }
+.nav-title { font-size: 28px; font-weight: 700; color: #1C1714; letter-spacing: -0.6px; }
+.nav-gear  { width: 34px; height: 34px; background: #E8E2DB; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+.screen-scroll { overflow-y: auto; height: calc(844px - 50px - 58px - 83px); padding: 4px 20px 32px; }
+.screen-scroll::-webkit-scrollbar { display: none; }
+
+/* Avatar */
+.avatar-row  { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.avatar      { width: 52px; height: 52px; border-radius: 50%; background: #E45A3C; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #fff; flex-shrink: 0; }
+.avatar-name { font-size: 19px; font-weight: 700; color: #1C1714; letter-spacing: -0.3px; }
+.avatar-sub  { font-size: 12px; color: #ABA39B; margin-top: 2px; font-weight: 500; }
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.card-dark {
+  background: #1C1714;
+  border-radius: 20px;
+  padding: 16px 18px 18px;
+  margin-bottom: 10px;
+}
+
+/* Section label */
+.card-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 1.6px;
+  text-transform: uppercase; color: #C5BDB6;
+  margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-label-dark {
+  font-size: 9px; font-weight: 700; letter-spacing: 1.6px;
+  text-transform: uppercase; color: #444;
+  margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-action { font-size: 11px; font-weight: 600; color: #E45A3C; letter-spacing: 0; text-transform: none; }
+
+/* Arc */
+.arc-row-wrap { display: flex; gap: 5px; margin-bottom: 12px; align-items: stretch; }
+.arc-grp      { display: flex; flex-direction: column; gap: 4px; }
+.arc-wks      { display: flex; gap: 4px; }
+.arc-wk       { height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.arc-wk.done  { background: #2C2926; color: #4a4642; }
+.arc-wk.cur   { background: #E45A3C; color: #fff; box-shadow: 0 0 0 2.5px rgba(228,90,60,0.3); }
+.arc-wk.up    { background: #222; color: #3a3a3a; }
+.arc-wk.rst   { background: #1A2420; color: #2a4038; }
+.arc-wk.cur-l { background: #E45A3C; color: #fff; box-shadow: 0 0 0 2.5px rgba(228,90,60,0.3); } /* light bg version */
+.arc-wk.done-l{ background: #EDE7E0; color: #ABA39B; }
+.arc-wk.up-l  { background: #F2ECE5; color: #C5BDB6; }
+.arc-wk.rst-l { background: #E8F0EE; color: #7AA89A; }
+.arc-sep      { width: 1px; align-self: stretch; margin: 0 1px; margin-bottom: 18px; border-radius: 1px; }
+.arc-sep-dark { background: #2a2724; }
+.arc-sep-light{ background: #E0D8D0; }
+.arc-lbl      { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+
+/* Phase strip */
+.phase-strip {
+  background: #232018; border-radius: 10px; padding: 10px 12px;
+  border-left: 3px solid #E45A3C; margin-bottom: 12px;
+}
+.phase-strip-title { font-size: 12px; font-weight: 700; color: #E45A3C; margin-bottom: 2px; }
+.phase-strip-desc  { font-size: 11px; color: #5a5652; line-height: 1.5; }
+
+.phase-strip-light {
+  background: #F2ECE5; border-radius: 10px; padding: 10px 12px;
+  border-left: 3px solid #E45A3C; margin-bottom: 12px;
+}
+.phase-strip-light .phase-strip-title { color: #E45A3C; }
+.phase-strip-light .phase-strip-desc  { color: #ABA39B; }
+
+/* Prog bar */
+.prog-bar-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.prog-bar-lbl { font-size: 11px; color: #555; font-weight: 500; }
+.prog-bar-val { font-size: 12px; font-weight: 700; color: #888; }
+.prog-bar-lbl-l { font-size: 11px; color: #ABA39B; font-weight: 500; }
+.prog-bar-val-l { font-size: 12px; font-weight: 700; color: #1C1714; }
+.prog-track   { height: 4px; border-radius: 2px; overflow: hidden; }
+.prog-track-d { background: #2a2724; }
+.prog-track-l { background: #EDE7E0; }
+.prog-fill    { height: 100%; width: 50%; background: linear-gradient(90deg, #C44830, #E45A3C); border-radius: 2px; }
+
+/* Week row */
+.week-row { display: flex; gap: 3px; }
+.wdc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.wd-lbl     { font-size: 9px; font-weight: 700; color: #C5BDB6; letter-spacing: 0.3px; text-transform: uppercase; }
+.wd-lbl.t   { color: #E45A3C; }
+.wd-pip     { width: 34px; height: 34px; border-radius: 10px; background: #F2ECE5; display: flex; align-items: center; justify-content: center; }
+.wd-pip.dn  { background: #1C1714; }
+.wd-pip.td  { background: #E45A3C; }
+.wd-pip.rt  { background: transparent; }
+.wd-type    { font-size: 8px; color: #C5BDB6; text-align: center; font-weight: 600; }
+.wd-type.d  { color: #1C1714; }
+.wd-type.t  { color: #E45A3C; }
+
+/* Stat pills */
+.stats-row  { display: flex; gap: 8px; margin-bottom: 10px; }
+.stat-pill  { flex: 1; background: #fff; border-radius: 14px; padding: 10px 8px 8px; text-align: center; }
+.stat-num   { font-size: 20px; font-weight: 800; color: #1C1714; letter-spacing: -0.8px; line-height: 1; }
+.stat-lbl   { font-size: 9px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #ABA39B; margin-top: 3px; }
+
+/* Progress metric */
+.metric-hero { font-size: 38px; font-weight: 800; color: #1C1714; letter-spacing: -1.5px; line-height: 1; }
+.metric-unit { font-size: 18px; font-weight: 500; color: #ABA39B; }
+.metric-sub  { font-size: 12px; color: #ABA39B; margin-top: 3px; margin-bottom: 14px; }
+.trend-badge { display: inline-flex; align-items: center; gap: 3px; background: #EDFAF0; border-radius: 20px; padding: 3px 9px; }
+.trend-txt   { font-size: 10px; font-weight: 700; color: #2E8C50; }
+
+.ah-tag  { display: inline-flex; align-items: center; gap: 4px; background: #F9F5F1; border-radius: 20px; padding: 3px 8px 3px 6px; margin-top: 10px; }
+.ah-txt  { font-size: 10px; color: #ABA39B; font-weight: 500; }
+
+/* Bar chart */
+.bar-chart { display: flex; align-items: flex-end; gap: 3px; height: 48px; }
+.bc-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.bc-bar { width: 100%; border-radius: 3px 3px 0 0; background: #EDE7E0; min-height: 3px; }
+.bc-bar.hi { background: #1C1714; }
+.bc-lbl { font-size: 7.5px; font-weight: 600; color: #C5BDB6; white-space: nowrap; }
+.bc-lbl.hi { color: #1C1714; font-weight: 700; }
+
+/* Activity grid */
+.grid-hdrs { display: flex; padding-left: 28px; margin-bottom: 6px; justify-content: space-between; padding-right: 2px; }
+.gd-h { font-size: 8px; font-weight: 700; color: #C5BDB6; width: 22px; text-align: center; }
+.act-grid { display: flex; flex-direction: column; gap: 4px; }
+.ag-row { display: flex; align-items: center; gap: 4px; }
+.ag-wl { font-size: 8px; font-weight: 600; color: #D5CEC8; width: 24px; text-align: right; flex-shrink: 0; }
+.ag-days { display: flex; gap: 4px; }
+.ag-d { width: 22px; height: 22px; border-radius: 6px; background: #F2ECE5; flex-shrink: 0; }
+.ag-d.w  { background: #1C1714; }
+.ag-d.wl { background: #8A847F; }
+.ag-d.c  { background: #E45A3C; }
+
+/* Tab bar */
+.tab-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 83px; background: rgba(242,236,229,0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(0,0,0,0.05); display: flex; align-items: flex-start; justify-content: space-around; padding: 12px 8px 0; }
+.tab-item { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.tab-icon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.tab-lbl  { font-size: 9px; font-weight: 600; color: #C5BDB6; }
+.tab-item.on .tab-lbl { color: #1C1714; }
+
+</style>
+</head>
+<body>
+
+
+<!-- ══════════════════════════════════════════
+     OPTION 1 — FLAT CARDS
+     Each concern gets its own card.
+     Program, Week, Progress, History
+     are completely separate.
+     No nesting, no dark mega-block.
+══════════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="opt-label">1 — Separated</div>
+  <div class="opt-desc">Each section is its own card. Program stays with program. Progress stays with progress. Nothing nested inside anything else.</div>
+
+  <div class="phone">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="#1C1714"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1C1714" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1714"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1714" fill-opacity=".4"></path></svg></div></div>
+    <div class="nav-bar"><div class="nav-title">Profile</div><div class="nav-gear"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="#ABA39B" stroke-width="1.5"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M11.66 4.34l-1.41 1.41M4.34 11.66l-1.41 1.41" stroke="#ABA39B" stroke-width="1.5" stroke-linecap="round"></path></svg></div></div>
+
+    <div class="screen-scroll">
+      <div class="avatar-row">
+        <div class="avatar">R</div>
+        <div><div class="avatar-name">Ray</div><div class="avatar-sub">Weight Loss · Cycle 1</div></div>
+      </div>
+
+      <!-- PROGRAM card -->
+      <div class="card-dark">
+        <div class="card-label-dark"><span>Program</span><span style="color:#E45A3C;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;">Edit</span></div>
+        <div style="font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.4px;margin-bottom:14px;">Weight Loss<span style="font-size:12px;font-weight:500;color:#555;margin-left:8px;letter-spacing:0;">Cycle 1 of 3</span></div>
+        <div class="arc-row-wrap">
+          <div class="arc-grp" style="flex:2"><div class="arc-wks"><div class="arc-wk done" style="flex:1;border-radius:9px 6px 6px 9px"></div><div class="arc-wk done" style="flex:1;border-radius:6px"></div></div><div class="arc-lbl" style="color:#3a3a3a">Ramp</div></div>
+          <div class="arc-sep arc-sep-dark"></div>
+          <div class="arc-grp" style="flex:3"><div class="arc-wks"><div class="arc-wk cur" style="flex:1;border-radius:6px">3</div><div class="arc-wk up" style="flex:1;border-radius:6px">4</div><div class="arc-wk up" style="flex:1;border-radius:6px">5</div></div><div class="arc-lbl" style="color:#E45A3C">Build</div></div>
+          <div class="arc-sep arc-sep-dark"></div>
+          <div class="arc-grp" style="flex:1"><div class="arc-wks"><div class="arc-wk rst" style="flex:1;border-radius:6px 9px 9px 6px">6</div></div><div class="arc-lbl" style="color:#2a4038">Reset</div></div>
+        </div>
+        <div class="phase-strip">
+          <div class="phase-strip-title">Build Phase · Week 3 of 6</div>
+          <div class="phase-strip-desc">Consistency is your edge. Every session keeps your metabolism moving.</div>
+        </div>
+        <div class="prog-bar-row"><div class="prog-bar-lbl">Cycle workouts</div><div class="prog-bar-val">9 / 18</div></div>
+        <div class="prog-track prog-track-d"><div class="prog-fill"></div></div>
+      </div>
+
+      <!-- THIS WEEK card -->
+      <div class="card">
+        <div class="card-label"><span>This Week</span><span class="card-action">Schedule</span></div>
+        <div class="week-row">
+          <div class="wdc"><div class="wd-lbl">M</div><div class="wd-pip dn"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type d">Full</div></div>
+          <div class="wdc"><div class="wd-lbl">T</div><div class="wd-pip dn"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type d">Cardio</div></div>
+          <div class="wdc"><div class="wd-lbl">W</div><div class="wd-pip rt"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0"></div></div><div class="wd-type">Rest</div></div>
+          <div class="wdc"><div class="wd-lbl t">T</div><div class="wd-pip td"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type t">Full</div></div>
+          <div class="wdc"><div class="wd-lbl">F</div><div class="wd-pip"></div><div class="wd-type">HIIT</div></div>
+          <div class="wdc"><div class="wd-lbl">S</div><div class="wd-pip rt"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0"></div></div><div class="wd-type">Rest</div></div>
+          <div class="wdc"><div class="wd-lbl">S</div><div class="wd-pip"></div><div class="wd-type">Walk</div></div>
+        </div>
+      </div>
+
+      <!-- PROGRESS card -->
+      <div class="card">
+        <div class="card-label"><span>Progress</span><div class="trend-badge"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1L4 6L7 1" stroke="#2E8C50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="trend-txt">−0.4 lbs this wk</div></div></div>
+        <div class="metric-hero">−8.4<span class="metric-unit"> lbs</span></div>
+        <div class="metric-sub">Lost since start · 12 weeks ago</div>
+        <svg width="100%" height="56" viewBox="0 0 320 56" fill="none" preserveAspectRatio="none">
+          <path d="M6,5 34,12 62,18 90,21 118,24 146,18 174,22 202,29 230,35 258,38 286,42 314,44 314,56 6,56 Z" fill="url(#g1)" opacity="0.4"></path>
+          <polyline points="6,5 34,12 62,18 90,21 118,24 146,18 174,22 202,29 230,35 258,38 286,42 314,44" stroke="#1C1714" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"></polyline>
+          <circle cx="6" cy="5" r="2" fill="#D5CEC8"></circle><circle cx="34" cy="12" r="2" fill="#D5CEC8"></circle><circle cx="62" cy="18" r="2" fill="#D5CEC8"></circle><circle cx="90" cy="21" r="2" fill="#D5CEC8"></circle><circle cx="118" cy="24" r="2" fill="#D5CEC8"></circle><circle cx="146" cy="18" r="2" fill="#D5CEC8"></circle><circle cx="174" cy="22" r="2" fill="#D5CEC8"></circle><circle cx="202" cy="29" r="2" fill="#D5CEC8"></circle><circle cx="230" cy="35" r="2" fill="#D5CEC8"></circle><circle cx="258" cy="38" r="2" fill="#D5CEC8"></circle><circle cx="286" cy="42" r="2" fill="#D5CEC8"></circle>
+          <circle cx="314" cy="44" r="4" fill="#E45A3C"></circle><circle cx="314" cy="44" r="7" fill="#E45A3C" opacity="0.15"></circle>
+          <defs><lineargradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1C1714" stop-opacity=".1"></stop><stop offset="100%" stop-color="#1C1714" stop-opacity=".01"></stop></lineargradient></defs>
+        </svg>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;"><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W1</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W4</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W7</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W10</span><span style="font-size:8px;color:#1C1714;font-weight:700;">Now</span></div>
+        <div class="ah-tag"><svg width="12" height="11" viewBox="0 0 12 11" fill="none"><path d="M6 10S1 6.5 1 3.5C1 2 2.5 1 4 1.5c.8.3 1.5.8 2 1.5.5-.7 1.2-1.2 2-1.5C9.5 1 11 2 11 3.5 11 6.5 6 10 6 10z" fill="#FF3B5C"></path></svg><div class="ah-txt">Via Apple Health</div></div>
+      </div>
+
+      <!-- HISTORY card -->
+      <div class="card">
+        <div class="card-label"><span>Activity · 12 Weeks</span></div>
+        <div class="grid-hdrs"><div class="gd-h">M</div><div class="gd-h">T</div><div class="gd-h">W</div><div class="gd-h">T</div><div class="gd-h">F</div><div class="gd-h">S</div><div class="gd-h">S</div></div>
+        <div class="act-grid" id="grid-1"><div class="ag-row"><div class="ag-wl">W1</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W2</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W3</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W4</div><div class="ag-days"><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W5</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W6</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W7</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W8</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W9</div><div class="ag-days"><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W10</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W11</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W12</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d c"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d"></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="tab-bar"><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tab-lbl">Home</div></div><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tab-lbl">Schedule</div></div><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tab-lbl">Workout</div></div><div class="tab-item on"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tab-lbl" style="color:#1C1714">Profile</div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     OPTION 2 — PROGRESS LEADS
+     Lead with the outcome (are you winning?).
+     Program is context, not the star.
+     Stats row replaced by hero metric.
+══════════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="opt-label">2 — Progress First</div>
+  <div class="opt-desc">Lead with what matters most: the result. Program context comes after. Makes the diary feel achievement-oriented.</div>
+
+  <div class="phone">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="#1C1714"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1C1714" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1714"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1714" fill-opacity=".4"></path></svg></div></div>
+    <div class="nav-bar"><div class="nav-title">Profile</div><div class="nav-gear"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="#ABA39B" stroke-width="1.5"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M11.66 4.34l-1.41 1.41M4.34 11.66l-1.41 1.41" stroke="#ABA39B" stroke-width="1.5" stroke-linecap="round"></path></svg></div></div>
+
+    <div class="screen-scroll">
+      <!-- Compact avatar + inline stats -->
+      <div class="avatar-row" style="margin-bottom:14px;">
+        <div class="avatar">R</div>
+        <div style="flex:1">
+          <div class="avatar-name">Ray</div>
+          <div class="avatar-sub">Weight Loss · Cycle 1 · 🔥 6 day streak</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;font-weight:700;color:#1C1714;">12 wks</div>
+          <div style="font-size:9px;color:#ABA39B;font-weight:600;letter-spacing:.5px;">ACTIVE</div>
+        </div>
+      </div>
+
+      <!-- HERO PROGRESS card -->
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-label"><span>Weight Lost</span><div class="trend-badge"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1L4 6L7 1" stroke="#2E8C50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="trend-txt">−0.4 lbs this wk</div></div></div>
+        <div style="font-size:52px;font-weight:800;color:#1C1714;letter-spacing:-2px;line-height:1;">−8.4<span style="font-size:22px;font-weight:500;color:#ABA39B;"> lbs</span></div>
+        <div style="font-size:12px;color:#ABA39B;margin-top:2px;margin-bottom:16px;">194.8 → 186.4 lbs · 12 weeks</div>
+        <svg width="100%" height="60" viewBox="0 0 320 60" fill="none" preserveAspectRatio="none">
+          <path d="M6,5 34,12 62,18 90,21 118,24 146,18 174,22 202,29 230,35 258,38 286,42 314,44 314,60 6,60 Z" fill="url(#g2)" opacity="0.4"></path>
+          <polyline points="6,5 34,12 62,18 90,21 118,24 146,18 174,22 202,29 230,35 258,38 286,42 314,44" stroke="#1C1714" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"></polyline>
+          <circle cx="6" cy="5" r="2" fill="#D5CEC8"></circle><circle cx="34" cy="12" r="2" fill="#D5CEC8"></circle><circle cx="62" cy="18" r="2" fill="#D5CEC8"></circle><circle cx="90" cy="21" r="2" fill="#D5CEC8"></circle><circle cx="118" cy="24" r="2" fill="#D5CEC8"></circle><circle cx="146" cy="18" r="2" fill="#D5CEC8"></circle><circle cx="174" cy="22" r="2" fill="#D5CEC8"></circle><circle cx="202" cy="29" r="2" fill="#D5CEC8"></circle><circle cx="230" cy="35" r="2" fill="#D5CEC8"></circle><circle cx="258" cy="38" r="2" fill="#D5CEC8"></circle><circle cx="286" cy="42" r="2" fill="#D5CEC8"></circle>
+          <circle cx="314" cy="44" r="4" fill="#E45A3C"></circle><circle cx="314" cy="44" r="7" fill="#E45A3C" opacity="0.15"></circle>
+          <defs><lineargradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1C1714" stop-opacity=".1"></stop><stop offset="100%" stop-color="#1C1714" stop-opacity=".01"></stop></lineargradient></defs>
+        </svg>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;"><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W1</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W4</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W7</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W10</span><span style="font-size:8px;color:#1C1714;font-weight:700;">Now</span></div>
+        <div class="ah-tag"><svg width="12" height="11" viewBox="0 0 12 11" fill="none"><path d="M6 10S1 6.5 1 3.5C1 2 2.5 1 4 1.5c.8.3 1.5.8 2 1.5.5-.7 1.2-1.2 2-1.5C9.5 1 11 2 11 3.5 11 6.5 6 10 6 10z" fill="#FF3B5C"></path></svg><div class="ah-txt">Via Apple Health</div></div>
+      </div>
+
+      <!-- Compact PROGRAM card (light bg, not dark) -->
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-label"><span>Your Program</span><span class="card-action">Edit</span></div>
+        <div style="font-size:16px;font-weight:800;color:#1C1714;letter-spacing:-0.3px;margin-bottom:12px;">Weight Loss · <span style="font-weight:500;color:#ABA39B;">Cycle 1 of 3</span></div>
+        <div class="arc-row-wrap">
+          <div class="arc-grp" style="flex:2"><div class="arc-wks"><div class="arc-wk done-l" style="flex:1;border-radius:9px 6px 6px 9px"></div><div class="arc-wk done-l" style="flex:1;border-radius:6px"></div></div><div class="arc-lbl" style="color:#C5BDB6">Ramp</div></div>
+          <div class="arc-sep arc-sep-light"></div>
+          <div class="arc-grp" style="flex:3"><div class="arc-wks"><div class="arc-wk cur-l" style="flex:1;border-radius:6px">3</div><div class="arc-wk up-l" style="flex:1;border-radius:6px">4</div><div class="arc-wk up-l" style="flex:1;border-radius:6px">5</div></div><div class="arc-lbl" style="color:#E45A3C">Build</div></div>
+          <div class="arc-sep arc-sep-light"></div>
+          <div class="arc-grp" style="flex:1"><div class="arc-wks"><div class="arc-wk rst-l" style="flex:1;border-radius:6px 9px 9px 6px">6</div></div><div class="arc-lbl" style="color:#7AA89A">Reset</div></div>
+        </div>
+        <div class="phase-strip-light">
+          <div class="phase-strip-title">Build Phase · Week 3 of 6</div>
+          <div class="phase-strip-desc">Consistency is your edge. Every session keeps your metabolism moving.</div>
+        </div>
+        <div class="prog-bar-row"><div class="prog-bar-lbl-l">Cycle workouts</div><div class="prog-bar-val-l">9 / 18</div></div>
+        <div class="prog-track prog-track-l"><div class="prog-fill"></div></div>
+      </div>
+
+      <!-- THIS WEEK -->
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-label"><span>This Week</span><span class="card-action">Schedule</span></div>
+        <div class="week-row">
+          <div class="wdc"><div class="wd-lbl">M</div><div class="wd-pip dn"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type d">Full</div></div>
+          <div class="wdc"><div class="wd-lbl">T</div><div class="wd-pip dn"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type d">Cardio</div></div>
+          <div class="wdc"><div class="wd-lbl">W</div><div class="wd-pip rt"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0"></div></div><div class="wd-type">Rest</div></div>
+          <div class="wdc"><div class="wd-lbl t">T</div><div class="wd-pip td"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type t">Full</div></div>
+          <div class="wdc"><div class="wd-lbl">F</div><div class="wd-pip"></div><div class="wd-type">HIIT</div></div>
+          <div class="wdc"><div class="wd-lbl">S</div><div class="wd-pip rt"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0"></div></div><div class="wd-type">Rest</div></div>
+          <div class="wdc"><div class="wd-lbl">S</div><div class="wd-pip"></div><div class="wd-type">Walk</div></div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="card">
+        <div class="card-label"><span>Activity · 12 Weeks</span></div>
+        <div class="grid-hdrs"><div class="gd-h">M</div><div class="gd-h">T</div><div class="gd-h">W</div><div class="gd-h">T</div><div class="gd-h">F</div><div class="gd-h">S</div><div class="gd-h">S</div></div>
+        <div class="act-grid" id="grid-2"><div class="ag-row"><div class="ag-wl">W1</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W2</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W3</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W4</div><div class="ag-days"><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W5</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W6</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W7</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W8</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W9</div><div class="ag-days"><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W10</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W11</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W12</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d c"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d"></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="tab-bar"><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tab-lbl">Home</div></div><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tab-lbl">Schedule</div></div><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tab-lbl">Workout</div></div><div class="tab-item on"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tab-lbl" style="color:#1C1714">Profile</div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     OPTION 3 — NARRATIVE / PHASE HERO
+     The screen answers one question at a time,
+     flowing top to bottom like a diary.
+     "Where am I?" → "What's this week?" →
+     "How am I doing?" → "What's my history?"
+     Phase arc is a compact strip, not the hero.
+══════════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="opt-label">3 — Narrative</div>
+  <div class="opt-desc">Reads top to bottom like a diary. Each section answers one question. Phase is a compact strip. History at bottom.</div>
+
+  <div class="phone">
+    <div class="status-bar"><span class="status-time">9:41</span><div class="status-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="#1C1714"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1C1714" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1714"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1714" fill-opacity=".4"></path></svg></div></div>
+    <div class="nav-bar"><div class="nav-title">Profile</div><div class="nav-gear"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="#ABA39B" stroke-width="1.5"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M11.66 4.34l-1.41 1.41M4.34 11.66l-1.41 1.41" stroke="#ABA39B" stroke-width="1.5" stroke-linecap="round"></path></svg></div></div>
+
+    <div class="screen-scroll">
+      <!-- WHO AM I -->
+      <div class="avatar-row" style="margin-bottom:8px;">
+        <div class="avatar">R</div>
+        <div><div class="avatar-name">Ray</div><div class="avatar-sub">Weight Loss · 12 weeks active · 🔥 6</div></div>
+      </div>
+
+      <!-- WHERE AM I — phase as a narrative header, not a card -->
+      <div style="margin-bottom:14px; padding: 0 2px;">
+        <div style="font-size:22px;font-weight:800;color:#1C1714;letter-spacing:-0.5px;line-height:1.2;">Build Phase<span style="font-size:14px;font-weight:500;color:#ABA39B;"> · Week 3 of 6</span></div>
+        <div style="font-size:12px;color:#ABA39B;margin-top:4px;margin-bottom:12px;">Consistency is your edge. Every session keeps your metabolism moving.</div>
+        <!-- Compact arc strip -->
+        <div style="background:#fff;border-radius:14px;padding:10px 12px;">
+          <div class="arc-row-wrap" style="margin-bottom:0;">
+            <div class="arc-grp" style="flex:2"><div class="arc-wks"><div class="arc-wk done-l" style="flex:1;border-radius:9px 6px 6px 9px;height:28px;font-size:9px;"></div><div class="arc-wk done-l" style="flex:1;border-radius:6px;height:28px;font-size:9px;"></div></div><div class="arc-lbl" style="color:#C5BDB6;margin-top:3px;">Ramp</div></div>
+            <div class="arc-sep arc-sep-light" style="margin-bottom:14px;"></div>
+            <div class="arc-grp" style="flex:3"><div class="arc-wks"><div class="arc-wk cur-l" style="flex:1;border-radius:6px;height:28px;font-size:9px;">3</div><div class="arc-wk up-l" style="flex:1;border-radius:6px;height:28px;font-size:9px;">4</div><div class="arc-wk up-l" style="flex:1;border-radius:6px;height:28px;font-size:9px;">5</div></div><div class="arc-lbl" style="color:#E45A3C;margin-top:3px;">Build</div></div>
+            <div class="arc-sep arc-sep-light" style="margin-bottom:14px;"></div>
+            <div class="arc-grp" style="flex:1"><div class="arc-wks"><div class="arc-wk rst-l" style="flex:1;border-radius:6px 9px 9px 6px;height:28px;font-size:9px;">6</div></div><div class="arc-lbl" style="color:#7AA89A;margin-top:3px;">Reset</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHAT'S THIS WEEK -->
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-label"><span>This Week</span><span class="card-action">Schedule</span></div>
+        <div class="week-row">
+          <div class="wdc"><div class="wd-lbl">M</div><div class="wd-pip dn"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type d">Full</div></div>
+          <div class="wdc"><div class="wd-lbl">T</div><div class="wd-pip dn"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type d">Cardio</div></div>
+          <div class="wdc"><div class="wd-lbl">W</div><div class="wd-pip rt"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0"></div></div><div class="wd-type">Rest</div></div>
+          <div class="wdc"><div class="wd-lbl t">T</div><div class="wd-pip td"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wd-type t">Full</div></div>
+          <div class="wdc"><div class="wd-lbl">F</div><div class="wd-pip"></div><div class="wd-type">HIIT</div></div>
+          <div class="wdc"><div class="wd-lbl">S</div><div class="wd-pip rt"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0"></div></div><div class="wd-type">Rest</div></div>
+          <div class="wdc"><div class="wd-lbl">S</div><div class="wd-pip"></div><div class="wd-type">Walk</div></div>
+        </div>
+      </div>
+
+      <!-- HOW AM I DOING -->
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-label"><span>Progress</span><div class="trend-badge"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1L4 6L7 1" stroke="#2E8C50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="trend-txt">−0.4 lbs this wk</div></div></div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:2px;">
+          <div style="font-size:36px;font-weight:800;color:#1C1714;letter-spacing:-1.5px;line-height:1;">−8.4<span style="font-size:16px;font-weight:500;color:#ABA39B;"> lbs</span></div>
+          <div style="font-size:12px;color:#ABA39B;">9 / 18 workouts done</div>
+        </div>
+        <div style="font-size:12px;color:#ABA39B;margin-bottom:14px;">194.8 → 186.4 lbs</div>
+        <svg width="100%" height="52" viewBox="0 0 320 52" fill="none" preserveAspectRatio="none">
+          <path d="M6,4 34,10 62,16 90,19 118,22 146,16 174,20 202,26 230,32 258,35 286,38 314,40 314,52 6,52 Z" fill="url(#g3)" opacity="0.4"></path>
+          <polyline points="6,4 34,10 62,16 90,19 118,22 146,16 174,20 202,26 230,32 258,35 286,38 314,40" stroke="#1C1714" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"></polyline>
+          <circle cx="6" cy="4" r="2" fill="#D5CEC8"></circle><circle cx="34" cy="10" r="2" fill="#D5CEC8"></circle><circle cx="62" cy="16" r="2" fill="#D5CEC8"></circle><circle cx="90" cy="19" r="2" fill="#D5CEC8"></circle><circle cx="118" cy="22" r="2" fill="#D5CEC8"></circle><circle cx="146" cy="16" r="2" fill="#D5CEC8"></circle><circle cx="174" cy="20" r="2" fill="#D5CEC8"></circle><circle cx="202" cy="26" r="2" fill="#D5CEC8"></circle><circle cx="230" cy="32" r="2" fill="#D5CEC8"></circle><circle cx="258" cy="35" r="2" fill="#D5CEC8"></circle><circle cx="286" cy="38" r="2" fill="#D5CEC8"></circle>
+          <circle cx="314" cy="40" r="4" fill="#E45A3C"></circle><circle cx="314" cy="40" r="7" fill="#E45A3C" opacity="0.15"></circle>
+          <defs><lineargradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1C1714" stop-opacity=".1"></stop><stop offset="100%" stop-color="#1C1714" stop-opacity=".01"></stop></lineargradient></defs>
+        </svg>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;"><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W1</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W4</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W7</span><span style="font-size:8px;color:#C5BDB6;font-weight:600;">W10</span><span style="font-size:8px;color:#1C1714;font-weight:700;">Now</span></div>
+        <div class="ah-tag"><svg width="12" height="11" viewBox="0 0 12 11" fill="none"><path d="M6 10S1 6.5 1 3.5C1 2 2.5 1 4 1.5c.8.3 1.5.8 2 1.5.5-.7 1.2-1.2 2-1.5C9.5 1 11 2 11 3.5 11 6.5 6 10 6 10z" fill="#FF3B5C"></path></svg><div class="ah-txt">Via Apple Health</div></div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="card">
+        <div class="card-label"><span>Activity · 12 Weeks</span></div>
+        <div class="grid-hdrs"><div class="gd-h">M</div><div class="gd-h">T</div><div class="gd-h">W</div><div class="gd-h">T</div><div class="gd-h">F</div><div class="gd-h">S</div><div class="gd-h">S</div></div>
+        <div class="act-grid" id="grid-3"><div class="ag-row"><div class="ag-wl">W1</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W2</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W3</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W4</div><div class="ag-days"><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W5</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W6</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W7</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W8</div><div class="ag-days"><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W9</div><div class="ag-days"><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div><div class="ag-d wl"></div><div class="ag-d"></div><div class="ag-d wl"></div></div></div><div class="ag-row"><div class="ag-wl">W10</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W11</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d"></div></div></div><div class="ag-row"><div class="ag-wl">W12</div><div class="ag-days"><div class="ag-d w"></div><div class="ag-d w"></div><div class="ag-d"></div><div class="ag-d c"></div><div class="ag-d"></div><div class="ag-d"></div><div class="ag-d"></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="tab-bar"><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tab-lbl">Home</div></div><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tab-lbl">Schedule</div></div><div class="tab-item"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tab-lbl">Workout</div></div><div class="tab-item on"><div class="tab-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tab-lbl" style="color:#1C1714">Profile</div></div></div>
+  </div>
+</div>
+
+
+<script>
+const actData = [
+  [1,1,0,1,1,0,1],[1,0,1,1,1,0,0],[1,1,0,1,0,0,1],[0,1,0,1,1,0,0],
+  [1,1,0,0,1,0,1],[1,0,1,1,1,0,0],[1,1,0,1,0,0,0],[1,1,0,1,1,0,0],
+  [0,1,0,1,1,0,1],[1,1,0,1,0,1,0],[1,1,0,1,1,0,0],[1,1,0,-1,0,0,0]
+];
+
+function buildGrid(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  actData.forEach((week, wi) => {
+    const row = document.createElement('div'); row.className = 'ag-row';
+    const lbl = document.createElement('div'); lbl.className = 'ag-wl';
+    lbl.textContent = `W${wi+1}`; row.appendChild(lbl);
+    const days = document.createElement('div'); days.className = 'ag-days';
+    week.forEach(v => {
+      const d = document.createElement('div');
+      d.className = v===-1 ? 'ag-d c' : v===1 ? (wi<9?'ag-d wl':'ag-d w') : 'ag-d';
+      days.appendChild(d);
+    });
+    row.appendChild(days); el.appendChild(row);
+  });
+}
+
+['grid-1','grid-2','grid-3'].forEach(buildGrid);
+</script>
+
+
+
+</body></html>

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///Users/simranjobanputra/ray-movement-score.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray — Movement Score</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #111;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 56px 40px 80px;
+  gap: 48px;
+}
+
+.phone-wrap { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.phone-label { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: #444; text-align: center; max-width: 390px; line-height: 1.5; }
+
+.phone {
+  width: 390px; height: 844px;
+  background: #F2ECE5;
+  border-radius: 48px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.65);
+}
+
+.sb { display: flex; justify-content: space-between; align-items: center; padding: 14px 30px 0; height: 50px; }
+.st { font-size: 15px; font-weight: 600; color: #1C1714; letter-spacing: -0.3px; }
+.si { display: flex; gap: 6px; align-items: center; }
+.nb { display: flex; align-items: center; justify-content: space-between; padding: 8px 24px 10px; }
+.nt { font-size: 28px; font-weight: 700; color: #1C1714; letter-spacing: -0.6px; }
+.ng { width: 34px; height: 34px; background: #E8E2DB; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+.scroll {
+  overflow-y: auto;
+  height: calc(844px - 50px - 58px - 83px);
+  padding: 4px 20px 40px;
+}
+.scroll::-webkit-scrollbar { display: none; }
+
+.av-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.av { width: 48px; height: 48px; border-radius: 50%; background: #E45A3C; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: #fff; flex-shrink: 0; }
+
+.card { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 12px; }
+.slb { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.slb-txt { font-size: 9px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #C5BDB6; }
+.hdiv { height: 1px; background: rgba(28,23,20,0.07); margin: 16px 0; }
+
+/* Badge trio */
+.badge-trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.badge { background: #F8F5F2; border-radius: 14px; padding: 12px 10px 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.badge-num { font-size: 28px; font-weight: 800; color: #1C1714; letter-spacing: -1px; line-height: 1; }
+.badge-num.orange { color: #E45A3C; }
+.badge-unit { font-size: 8px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #ABA39B; text-align: center; line-height: 1.3; }
+
+/* Arc */
+.arc  { display: flex; gap: 4px; align-items: stretch; }
+.ag   { display: flex; flex-direction: column; gap: 4px; }
+.aws  { display: flex; gap: 3px; }
+.aw   { border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+.aw.done-l { background: #EDE7E0; color: #C5BDB6; }
+.aw.cur-l  { background: #E45A3C; color: #fff; box-shadow: 0 0 0 2px rgba(228,90,60,0.25); }
+.aw.up-l   { background: #F2ECE5; color: #D5CEC8; }
+.aw.rst-l  { background: #EAF0EE; color: #7AA89A; }
+.asep      { width: 1px; align-self: stretch; margin: 0 2px; margin-bottom: 15px; background: #EDE7E0; border-radius: 1px; }
+.alb       { font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; text-align: center; }
+
+.prog-bar-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.prog-bar-lbl { font-size: 10px; color: #C5BDB6; font-weight: 600; }
+.prog-bar-val { font-size: 11px; font-weight: 700; color: #ABA39B; }
+.prog-track { height: 3px; background: #EDE7E0; border-radius: 2px; overflow: hidden; }
+.prog-fill  { height: 100%; width: 50%; background: #E45A3C; border-radius: 2px; }
+
+/* Week row */
+.wrow { display: flex; gap: 3px; }
+.wdc  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wlb  { font-size: 9px; font-weight: 700; color: #C5BDB6; text-transform: uppercase; }
+.wlb.t { color: #E45A3C; }
+.wp   { display: flex; align-items: center; justify-content: center; border-radius: 10px; }
+.wt   { font-size: 8px; font-weight: 600; color: #C5BDB6; text-align: center; }
+.wt.d { color: #1C1714; }
+.wt.t { color: #E45A3C; }
+
+/* Split CTAs */
+.cta-row { display: flex; gap: 8px; margin-top: 14px; }
+.cta-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; background: #F8F5F2; border-radius: 11px; padding: 10px 8px; cursor: pointer; }
+.cta-btn.primary { background: #1C1714; }
+.cta-btn-txt { font-size: 11px; font-weight: 700; color: #1C1714; }
+.cta-btn.primary .cta-btn-txt { color: #fff; }
+.cta-btn-sub { font-size: 9px; color: #ABA39B; font-weight: 500; }
+.cta-btn.primary .cta-btn-sub { color: rgba(255,255,255,0.5); }
+
+/* ── Movement score widget (profile card) ── */
+.msw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1C1714;
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.msw:active { opacity: 0.9; }
+
+.msw-left { display: flex; flex-direction: column; gap: 2px; }
+.msw-label { font-size: 8px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 2px; }
+.msw-score-row { display: flex; align-items: baseline; gap: 4px; }
+.msw-num   { font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -1.5px; line-height: 1; }
+.msw-denom { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.3); }
+.msw-desc  { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.msw-bar-track { width: 64px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+.msw-bar-fill  { height: 100%; background: #E45A3C; border-radius: 2px; }
+
+.msw-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.msw-caret { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: #E45A3C; display: flex; align-items: center; gap: 3px; }
+
+/* Tab bar */
+.tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 83px; background: rgba(242,236,229,0.96); backdrop-filter: blur(12px); border-top: 1px solid rgba(0,0,0,0.05); display: flex; align-items: flex-start; justify-content: space-around; padding: 12px 8px 0; }
+.ti  { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.tic { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; }
+.tl  { font-size: 9px; font-weight: 600; color: #C5BDB6; }
+
+
+/* ════════════════
+   DETAIL PAGE STYLES
+════════════════ */
+
+/* Dark header */
+.ms-header {
+  background: #1C1714;
+  padding: 0 24px 24px;
+}
+.ms-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0 20px;
+}
+.ms-back { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); cursor: pointer; }
+.ms-week-lbl { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); text-align: right; }
+
+.ms-hero { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4px; }
+.ms-hero-left {}
+.ms-hero-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+.ms-hero-score { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+.ms-big-num { font-size: 56px; font-weight: 800; color: #fff; letter-spacing: -3px; line-height: 1; }
+.ms-big-desc { font-size: 22px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: -0.5px; }
+.ms-avg { font-size: 11px; color: rgba(255,255,255,0.3); font-weight: 500; }
+.ms-avg span { color: rgba(255,255,255,0.5); }
+
+/* Scroll area for detail page */
+.ms-scroll {
+  overflow-y: auto;
+  height: calc(844px - 50px - 58px - 83px);
+  background: #F2ECE5;
+}
+.ms-scroll::-webkit-scrollbar { display: none; }
+
+/* Day cards */
+.ms-day-list { padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 10px; }
+
+.ms-day-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+}
+.ms-day-card.today { background: #FFF8F5; }
+.ms-day-card.low   { background: #fff; }
+
+.ms-score-col {
+  width: 68px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 10px;
+  gap: 7px;
+}
+.ms-score-col.high  { background: #E45A3C; }
+.ms-score-col.med   { background: #F2ECE5; }
+.ms-score-col.low   { background: #F5F0EB; }
+.ms-score-col.today-col { background: rgba(228,90,60,0.12); }
+
+.ms-day-num { font-size: 24px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+.ms-score-col.high  .ms-day-num { color: #fff; }
+.ms-score-col.med   .ms-day-num { color: #1C1714; }
+.ms-score-col.low   .ms-day-num { color: #ABA39B; }
+.ms-score-col.today-col .ms-day-num { color: #E45A3C; }
+
+/* Score bar in card */
+.ms-card-bar { display: flex; align-items: center; gap: 3px; width: 36px; }
+.ms-card-bar-fill { height: 3px; border-radius: 2px; }
+.ms-score-col.high  .ms-card-bar-fill { background: rgba(255,255,255,0.6); }
+.ms-score-col.med   .ms-card-bar-fill { background: #1C1714; }
+.ms-score-col.low   .ms-card-bar-fill { background: #C5BDB6; }
+.ms-score-col.today-col .ms-card-bar-fill { background: #E45A3C; }
+.ms-card-bar-rest { height: 3px; border-radius: 2px; flex: 1; }
+.ms-score-col.high  .ms-card-bar-rest { background: rgba(255,255,255,0.2); }
+.ms-score-col.med   .ms-card-bar-rest { background: #EDE7E0; }
+.ms-score-col.low   .ms-card-bar-rest { background: #EDE7E0; }
+.ms-score-col.today-col .ms-card-bar-rest { background: rgba(228,90,60,0.15); }
+
+.ms-day-body { flex: 1; padding: 14px 14px 12px; }
+.ms-day-date { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: #ABA39B; margin-bottom: 4px; text-transform: uppercase; }
+.ms-day-label { font-size: 17px; font-weight: 700; color: #1C1714; letter-spacing: -0.4px; margin-bottom: 9px; }
+.ms-day-label.muted { color: #ABA39B; }
+
+.ms-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ms-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #F8F5F2;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 10px; font-weight: 600; color: #1C1714;
+}
+.ms-tag.ray { background: rgba(228,90,60,0.08); color: #E45A3C; }
+.ms-tag.upcoming { background: #F2ECE5; color: #C5BDB6; }
+.ms-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: #E45A3C; }
+.ms-tag-dot.muted { background: #C5BDB6; }
+
+.ms-day-caret { width: 20px; display: flex; align-items: flex-start; justify-content: center; padding-top: 16px; flex-shrink: 0; }
+
+/* "Today" section divider */
+.ms-section-lbl { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 10px; margin-top: 4px; }
+.ms-section-lbl-txt { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #ABA39B; }
+.ms-section-lbl-act { font-size: 10px; font-weight: 700; color: #E45A3C; }
+
+/* Upcoming section */
+.ms-upcoming-lbl { display: flex; justify-content: space-between; align-items: center; padding: 0 20px 10px; margin-top: 8px; }
+
+/* ── Activity section (in detail page) ── */
+.act-hdiv { height: 1px; background: rgba(28,23,20,0.07); margin: 6px 20px 18px; }
+
+.act-badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.act-badge-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: #fff; border-radius: 20px; padding: 5px 11px;
+}
+.act-badge-pill-num { font-size: 13px; font-weight: 800; color: #1C1714; }
+.act-badge-pill-num.orange { color: #E45A3C; }
+.act-badge-pill-lbl { font-size: 10px; font-weight: 500; color: #ABA39B; }
+
+/* Mini grid */
+.ms-mini-grid-row { display: flex; gap: 3px; align-items: center; margin-bottom: 3px; }
+.ms-mini-wl { font-size: 7.5px; font-weight: 600; color: #C5BDB6; width: 22px; text-align: right; flex-shrink: 0; }
+.ms-mini-days { display: flex; gap: 3px; }
+.ms-mini-day { width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0; }
+
+#ms-mini-activity {
+  cursor: pointer; border-radius: 12px; padding: 10px 10px 8px; margin: 0 10px;
+  transition: background 0.15s;
+}
+#ms-mini-activity:hover  { background: rgba(28,23,20,0.03); }
+#ms-mini-activity:active { background: rgba(28,23,20,0.06); }
+
+/* Full grid */
+.ms-grid-hdrs { display: flex; padding-left: 28px; margin-bottom: 6px; justify-content: space-between; padding-right: 2px; }
+.ms-gh  { font-size: 8px; font-weight: 700; color: #C5BDB6; width: 22px; text-align: center; }
+.ms-act-grid { display: flex; flex-direction: column; gap: 4px; }
+.ms-agr { display: flex; align-items: center; gap: 4px; }
+.ms-awl { font-size: 8px; font-weight: 600; color: #C5BDB6; width: 24px; text-align: right; flex-shrink: 0; }
+.ms-ads { display: flex; gap: 4px; }
+.ms-ad  { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
+
+@keyframes ms-pulse { 0% { background: rgba(228,90,60,0.07); } 100% { background: transparent; } }
+.ms-highlight { animation: ms-pulse 1s ease-out forwards; border-radius: 12px; }
+
+</style>
+</head>
+<body>
+
+
+<!-- ════════════════════════════════════
+     PHONE 1 — PROFILE
+     Movement score as tappable widget
+     (score + label + sparkline → taps to detail)
+════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="phone-label">Profile<br>Movement score widget</div>
+  <div class="phone">
+    <div class="sb"><span class="st">9:41</span><div class="si"><svg width="17" height="12" viewBox="0 0 17 12" fill="#1C1714"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1C1714" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#1C1714"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#1C1714" fill-opacity=".4"></path></svg></div></div>
+    <div class="nb"><div class="nt">Profile</div><div class="ng"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="#ABA39B" stroke-width="1.5"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M2.93 2.93l1.41 1.41M11.66 11.66l1.41 1.41M11.66 4.34l-1.41 1.41M4.34 11.66l-1.41 1.41" stroke="#ABA39B" stroke-width="1.5" stroke-linecap="round"></path></svg></div></div>
+
+    <div class="scroll" id="scroll-profile">
+
+      <div class="av-row">
+        <div class="av">R</div>
+        <div style="flex:1;"><div style="font-size:18px;font-weight:700;color:#1C1714;letter-spacing:-0.3px;">Ray</div><div style="font-size:11px;color:#ABA39B;margin-top:2px;">Consistency · since Jan 2026</div></div>
+      </div>
+
+      <!-- Progress card -->
+      <div class="card" style="margin-bottom:12px;">
+        <div class="slb"><div class="slb-txt">Progress</div></div>
+        <div class="badge-trio" style="margin-bottom:8px;">
+          <div class="badge"><div class="badge-num orange">6</div><div class="badge-unit">Day<br>Streak</div></div>
+          <div class="badge"><div class="badge-num">12</div><div class="badge-unit">Wks<br>Active</div></div>
+          <div class="badge"><div class="badge-num">83</div><div class="badge-unit">Total<br>Workouts</div></div>
+        </div>
+
+        <!-- ── MOVEMENT SCORE WIDGET ── -->
+        <div class="msw">
+          <div class="msw-left">
+            <div class="msw-label">Movement Score · Today</div>
+            <div class="msw-score-row">
+              <div class="msw-num">6.6</div>
+              <div class="msw-desc">Strong output</div>
+            </div>
+            <div class="msw-bar-track"><div class="msw-bar-fill" style="width:66%;"></div></div>
+          </div>
+
+          <div class="msw-right">
+            <!-- Mini sparkline -->
+            <svg width="72" height="32" viewBox="0 0 72 32" fill="none">
+              <!-- Last 7 days scores: 5.2, 8.6, 7.0, 3.1, 8.6, 4.8, 6.6 mapped to y -->
+              <!-- Score range 0–10, height 28px. y = 28 - (score/10 * 24) + 2 -->
+              <polyline points="0,17 12,5 24,10 36,24 48,5 60,19 72,14" stroke="#E45A3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline>
+              <!-- current dot -->
+              <circle cx="72" cy="14" r="3" fill="#E45A3C"></circle>
+              <circle cx="72" cy="14" r="6" fill="#E45A3C" opacity="0.2"></circle>
+            </svg>
+            <div class="msw-caret">
+              See all
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 2l4 3-4 3" stroke="#E45A3C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Program -->
+      <div class="hdiv"></div>
+      <div style="padding:4px 2px;margin-bottom:14px;">
+        <div style="font-size:26px;font-weight:800;color:#1C1714;letter-spacing:-0.8px;line-height:1;margin-bottom:3px;">Build Phase</div>
+        <div style="font-size:12px;color:#ABA39B;font-weight:500;margin-bottom:12px;">Week 3 of 6 · Consistency · Cycle 1</div>
+        <div style="font-size:12px;color:#ABA39B;line-height:1.6;margin-bottom:14px;">You're building a habit that lasts. 3 sessions a week is your target — keep showing up and the results follow.</div>
+        <div style="background:#fff;border-radius:14px;padding:10px 12px 8px;margin-bottom:14px;">
+          <div class="arc">
+            <div class="ag" style="flex:2"><div class="aws"><div class="aw done-l" style="flex:1;height:28px;border-radius:8px 5px 5px 8px;"></div><div class="aw done-l" style="flex:1;height:28px;border-radius:5px;"></div></div><div class="alb" style="color:#C5BDB6;margin-top:3px;">Ramp</div></div>
+            <div class="asep"></div>
+            <div class="ag" style="flex:3"><div class="aws"><div class="aw cur-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">3</div><div class="aw up-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">4</div><div class="aw up-l" style="flex:1;height:28px;border-radius:5px;font-size:9px;">5</div></div><div class="alb" style="color:#E45A3C;margin-top:3px;">Build</div></div>
+            <div class="asep"></div>
+            <div class="ag" style="flex:1"><div class="aws"><div class="aw rst-l" style="flex:1;height:28px;border-radius:5px 8px 8px 5px;font-size:9px;">6</div></div><div class="alb" style="color:#7AA89A;margin-top:3px;">Reset</div></div>
+          </div>
+        </div>
+        <div class="prog-bar-row"><div class="prog-bar-lbl">9 of 18 sessions this cycle</div><div class="prog-bar-val">50%</div></div>
+        <div class="prog-track"><div class="prog-fill"></div></div>
+        <div class="cta-row">
+          <div class="cta-btn primary" style="flex:2;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="2" width="12" height="11" rx="2" stroke="rgba(255,255,255,0.6)" stroke-width="1.4"></rect><path d="M4 1v2M10 1v2M1 6h12" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round"></path></svg><div><div class="cta-btn-txt">Update Schedule</div><div class="cta-btn-sub">Days &amp; times</div></div></div>
+          <div class="cta-btn"><div><div class="cta-btn-txt">Edit Plan</div><div class="cta-btn-sub">Goal · Prefs</div></div></div>
+        </div>
+      </div>
+
+      <!-- This Week -->
+      <div class="hdiv"></div>
+      <div class="card">
+        <div class="slb"><div class="slb-txt">This Week</div></div>
+        <div class="wrow">
+          <div class="wdc"><div class="wlb">M</div><div class="wp" style="width:36px;height:36px;background:#1C1714;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt d">Full</div></div>
+          <div class="wdc"><div class="wlb">T</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+          <div class="wdc"><div class="wlb">W</div><div class="wp" style="width:36px;height:36px;background:#1C1714;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt d">Run</div></div>
+          <div class="wdc"><div class="wlb">T</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+          <div class="wdc"><div class="wlb t">F</div><div class="wp" style="width:36px;height:36px;background:#E45A3C;margin:3px 0;"><svg width="11" height="9" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="wt t">Full</div></div>
+          <div class="wdc"><div class="wlb">S</div><div class="wp" style="width:36px;height:36px;background:#F2ECE5;margin:3px 0;"></div><div class="wt">Walk</div></div>
+          <div class="wdc"><div class="wlb">S</div><div class="wp" style="width:36px;height:36px;margin:3px 0;"><div style="width:5px;height:5px;border-radius:50%;background:#E0D8D0;"></div></div><div class="wt">Rest</div></div>
+        </div>
+      </div>
+
+      <!-- ── ACTIVITY SECTION ── -->
+      <div class="hdiv"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ABA39B;">Activity</div>
+        <div style="display:inline-flex;align-items:center;gap:3px;background:#fff;border-radius:20px;padding:3px 9px 3px 7px;">
+          <svg width="10" height="9" viewBox="0 0 12 11" fill="none"><path d="M6 10S1 6.5 1 3.5C1 2 2.5 1 4 1.5c.8.3 1.5.8 2 1.5.5-.7 1.2-1.2 2-1.5C9.5 1 11 2 11 3.5 11 6.5 6 10 6 10z" fill="#FF3B5C"></path></svg>
+          <span style="font-size:9px;color:#ABA39B;font-weight:500;">Apple Health</span>
+        </div>
+      </div>
+
+      <!-- Badge pills -->
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+        <div style="display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:20px;padding:5px 11px;">
+          <span style="font-size:13px;font-weight:800;color:#E45A3C;">6</span>
+          <span style="font-size:10px;font-weight:500;color:#ABA39B;">day streak</span>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:20px;padding:5px 11px;">
+          <span style="font-size:13px;font-weight:800;color:#1C1714;">12</span>
+          <span style="font-size:10px;font-weight:500;color:#ABA39B;">wks active</span>
+        </div>
+        <div style="display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:20px;padding:5px 11px;">
+          <span style="font-size:13px;font-weight:800;color:#1C1714;">83</span>
+          <span style="font-size:10px;font-weight:500;color:#ABA39B;">workouts</span>
+        </div>
+      </div>
+
+      <!-- Mini grid (tappable → full grid) -->
+      <div id="profile-mini-activity" style="cursor: pointer; border-radius: 12px; padding: 10px 10px 8px; margin: 0px -4px; transition: background 0.15s;" onmouseover="this.style.background=&#39;#FAFAF9&#39;" onmouseout="this.style.background=&#39;&#39;" onmousedown="this.style.background=&#39;#F5F3F0&#39;" onmouseup="this.style.background=&#39;#FAFAF9&#39;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+          <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C5BDB6;">Last 4 weeks</div>
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#C5BDB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+        <div id="profile-mini-grid-container"><div class="ms-mini-grid-row"><div class="ms-mini-wl">W9</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div></div></div><div class="ms-mini-grid-row"><div class="ms-mini-wl">W10</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-mini-grid-row"><div class="ms-mini-wl">W11</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-mini-grid-row"><div class="ms-mini-wl">W12</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(28, 23, 20);"></div><div class="ms-mini-day" style="background: rgb(28, 23, 20);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(228, 90, 60);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div></div></div></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;padding:6px 0 4px;">
+          <span style="font-size:10px;color:#C5BDB6;font-weight:600;">See all 12 weeks</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l.01 8M2 6l3 3 3-3" stroke="#C5BDB6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+      </div>
+
+      <!-- Full 12-week grid (scroll target) -->
+      <div id="profile-full-activity" style="margin-top:8px;padding-bottom:40px;" class="">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ABA39B;">Activity · 12 Weeks</div>
+          <div style="font-size:10px;color:#ABA39B;font-weight:500;">83 workouts</div>
+        </div>
+        <div class="ms-grid-hdrs">
+          <div class="ms-gh">M</div><div class="ms-gh">T</div><div class="ms-gh">W</div>
+          <div class="ms-gh">T</div><div class="ms-gh">F</div><div class="ms-gh">S</div><div class="ms-gh">S</div>
+        </div>
+        <div class="ms-act-grid" id="profile-full-grid"><div class="ms-agr"><div class="ms-awl">W1</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W2</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W3</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W4</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W5</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W6</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W7</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W8</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W9</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W10</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W11</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W12</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(228, 90, 60);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div></div>
+      </div>
+
+    </div>
+    <div class="tabbar"><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tl">Home</div></div><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tl">Schedule</div></div><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tl">Workout</div></div><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tl" style="color:#1C1714;">Profile</div></div></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════
+     PHONE 2 — MOVEMENT SCORE DETAIL PAGE
+     (tapped from the profile widget)
+════════════════════════════════════ -->
+<div class="phone-wrap">
+  <div class="phone-label">Movement Score<br>Detail page →</div>
+  <div class="phone" style="background:#1C1714;">
+
+    <!-- Status bar (dark) -->
+    <div class="sb" style="padding-top:14px;">
+      <span class="st" style="color:#fff;">9:41</span>
+      <div class="si">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><rect x="0" y="5" width="3" height="7" rx="1" opacity=".3"></rect><rect x="4.5" y="3.5" width="3" height="8.5" rx="1" opacity=".5"></rect><rect x="9" y="1.5" width="3" height="10.5" rx="1" opacity=".75"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#fff" stroke-opacity=".35"></rect><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"></rect><path d="M23 4.5v3c.8-.3 1.5-1.1 1.5-1.5s-.7-1.2-1.5-1.5z" fill="#fff" fill-opacity=".4"></path></svg>
+      </div>
+    </div>
+
+    <!-- Dark header: back + week label -->
+    <div class="ms-header">
+      <div class="ms-header-top">
+        <div class="ms-back">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Profile
+        </div>
+        <div class="ms-week-lbl">Jun 30 – Jul 6</div>
+      </div>
+
+      <!-- Hero score + sparkline -->
+      <div class="ms-hero">
+        <div class="ms-hero-left">
+          <div class="ms-hero-eyebrow">Your Week</div>
+          <div class="ms-hero-score">
+            <div class="ms-big-num">6.6</div>
+            <div class="ms-big-desc">Strong output</div>
+          </div>
+          <div class="ms-avg">Avg this week · <span>+0.4 vs last week</span></div>
+        </div>
+
+        <!-- Full sparkline (7 days) -->
+        <svg width="90" height="48" viewBox="0 0 90 48" fill="none" style="margin-bottom:4px;">
+          <!-- Scores: Mon 7.0, Tue 8.6, Wed 4.8, Thu 6.6 (today), Fri–Sun upcoming -->
+          <!-- y = 44 - (score/10 * 38) -->
+          <polyline points="0,17 22,11 44,26 66,19" stroke="#E45A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline>
+          <!-- Dots for past days -->
+          <circle cx="0" cy="17" r="2.5" fill="#E45A3C" opacity="0.5"></circle>
+          <circle cx="22" cy="11" r="2.5" fill="#E45A3C" opacity="0.5"></circle>
+          <circle cx="44" cy="26" r="2.5" fill="#E45A3C" opacity="0.5"></circle>
+          <!-- Today dot (animated) -->
+          <circle cx="66" cy="19" r="4" fill="#E45A3C"></circle>
+          <circle cx="66" cy="19" r="8" fill="#E45A3C" opacity="0.15"></circle>
+          <!-- Upcoming (dashed) -->
+          <line x1="66" y1="19" x2="90" y2="19" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scrollable day list -->
+    <div class="ms-scroll" id="ms-scroll-detail">
+
+      <!-- THIS WEEK past days -->
+      <div style="padding: 16px 20px 0;">
+        <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ABA39B;margin-bottom:10px;">This Week</div>
+      </div>
+
+      <div class="ms-day-list" style="padding-top:0;">
+
+        <!-- Mon -->
+        <div class="ms-day-card">
+          <div class="ms-score-col high">
+            <div class="ms-day-num">7.0</div>
+            <div class="ms-card-bar">
+              <div class="ms-card-bar-fill" style="width:70%;"></div>
+              <div class="ms-card-bar-rest" style="flex:1;"></div>
+            </div>
+          </div>
+          <div class="ms-day-body">
+            <div class="ms-day-date">Mon, Jun 30</div>
+            <div class="ms-day-label">Above average</div>
+            <div class="ms-tags">
+              <div class="ms-tag">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="3" r="1.5" stroke="#1C1714" stroke-width="1.2"></circle><path d="M2 9c0-1.657 1.343-3 3-3s3 1.343 3 3" stroke="#1C1714" stroke-width="1.2" stroke-linecap="round"></path></svg>
+                Walking
+              </div>
+              <div class="ms-tag">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 8l1.5-2 2 1.5 2-4 2 3" stroke="#1C1714" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                8,119 Steps
+              </div>
+            </div>
+          </div>
+          <div class="ms-day-caret"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#E0D8D0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        </div>
+
+        <!-- Tue -->
+        <div class="ms-day-card">
+          <div class="ms-score-col high">
+            <div class="ms-day-num">8.6</div>
+            <div class="ms-card-bar">
+              <div class="ms-card-bar-fill" style="width:86%;"></div>
+              <div class="ms-card-bar-rest" style="flex:1;"></div>
+            </div>
+          </div>
+          <div class="ms-day-body">
+            <div class="ms-day-date">Tue, Jul 1</div>
+            <div class="ms-day-label">Fully spent</div>
+            <div class="ms-tags">
+              <div class="ms-tag ray">
+                <div class="ms-tag-dot"></div>
+                RAY Workout
+              </div>
+              <div class="ms-tag">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="3" r="1.5" stroke="#1C1714" stroke-width="1.2"></circle><path d="M2 9c0-1.657 1.343-3 3-3s3 1.343 3 3" stroke="#1C1714" stroke-width="1.2" stroke-linecap="round"></path></svg>
+                Walking
+              </div>
+              <div class="ms-tag">+1 more</div>
+            </div>
+          </div>
+          <div class="ms-day-caret"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#E0D8D0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        </div>
+
+        <!-- Wed -->
+        <div class="ms-day-card">
+          <div class="ms-score-col low">
+            <div class="ms-day-num" style="color:#ABA39B;">4.8</div>
+            <div class="ms-card-bar">
+              <div class="ms-card-bar-fill" style="width:48%;background:#C5BDB6;"></div>
+              <div class="ms-card-bar-rest" style="flex:1;"></div>
+            </div>
+          </div>
+          <div class="ms-day-body">
+            <div class="ms-day-date">Wed, Jul 2</div>
+            <div class="ms-day-label">Got moving</div>
+            <div class="ms-tags">
+              <div class="ms-tag">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="3" r="1.5" stroke="#1C1714" stroke-width="1.2"></circle><path d="M2 9c0-1.657 1.343-3 3-3s3 1.343 3 3" stroke="#1C1714" stroke-width="1.2" stroke-linecap="round"></path></svg>
+                Walking
+              </div>
+              <div class="ms-tag">7 Steps</div>
+            </div>
+          </div>
+          <div class="ms-day-caret"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#E0D8D0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        </div>
+
+        <!-- TODAY -->
+        <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ABA39B;margin:6px 0 8px;display:flex;justify-content:space-between;align-items:center;">
+          <span>Today</span>
+          <span style="color:#E45A3C;font-weight:700;cursor:pointer;">+ Log Activity</span>
+        </div>
+
+        <div class="ms-day-card today">
+          <div class="ms-score-col today-col">
+            <div class="ms-day-num">6.6</div>
+            <div class="ms-card-bar">
+              <div class="ms-card-bar-fill" style="width:66%;"></div>
+              <div class="ms-card-bar-rest" style="flex:1;"></div>
+            </div>
+          </div>
+          <div class="ms-day-body">
+            <div class="ms-day-date" style="color:#E45A3C;">Thu, Jul 3 · In progress</div>
+            <div class="ms-day-label">Strong output</div>
+            <div class="ms-tags">
+              <div class="ms-tag ray">
+                <div class="ms-tag-dot"></div>
+                RAY Workout
+              </div>
+              <div class="ms-tag">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="3" r="1.5" stroke="#1C1714" stroke-width="1.2"></circle><path d="M2 9c0-1.657 1.343-3 3-3s3 1.343 3 3" stroke="#1C1714" stroke-width="1.2" stroke-linecap="round"></path></svg>
+                Walking
+              </div>
+            </div>
+          </div>
+          <div class="ms-day-caret"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#E45A3C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        </div>
+
+        <!-- UPCOMING -->
+        <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ABA39B;margin:6px 0 8px;display:flex;justify-content:space-between;align-items:center;">
+          <span>Upcoming</span>
+          <span style="color:#E45A3C;font-weight:700;cursor:pointer;">Update Schedule ›</span>
+        </div>
+
+        <div class="ms-day-card" style="background:#F8F5F2;">
+          <div class="ms-score-col" style="background:#EDE7E0;">
+            <div class="ms-day-num" style="color:#C5BDB6;font-size:18px;">Fri</div>
+          </div>
+          <div class="ms-day-body">
+            <div class="ms-day-date">Jul 4</div>
+            <div class="ms-day-label muted">Leg Essentials</div>
+            <div class="ms-tags">
+              <div class="ms-tag ray" style="background:rgba(228,90,60,0.06);">
+                <div class="ms-tag-dot" style="opacity:0.5;"></div>
+                Scheduled
+              </div>
+            </div>
+          </div>
+          <div class="ms-day-caret"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#E0D8D0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+        </div>
+
+        <div class="ms-day-card" style="background:#F8F5F2;">
+          <div class="ms-score-col" style="background:#EDE7E0;">
+            <div class="ms-day-num" style="color:#C5BDB6;font-size:18px;">Sat</div>
+          </div>
+          <div class="ms-day-body">
+            <div class="ms-day-date">Jul 5</div>
+            <div class="ms-day-label muted">Rest day</div>
+          </div>
+          <div class="ms-day-caret"></div>
+        </div>
+
+      </div><!-- end day list -->
+
+      <!-- ── ACTIVITY SECTION ───────────────────── -->
+      <div class="act-hdiv"></div>
+
+      <div style="padding: 0 20px 6px;">
+        <!-- Header + Apple Health -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#ABA39B;">Activity</div>
+          <div style="display:inline-flex;align-items:center;gap:3px;background:#fff;border-radius:20px;padding:3px 9px 3px 7px;">
+            <svg width="10" height="9" viewBox="0 0 12 11" fill="none"><path d="M6 10S1 6.5 1 3.5C1 2 2.5 1 4 1.5c.8.3 1.5.8 2 1.5.5-.7 1.2-1.2 2-1.5C9.5 1 11 2 11 3.5 11 6.5 6 10 6 10z" fill="#FF3B5C"></path></svg>
+            <span style="font-size:9px;color:#ABA39B;font-weight:500;">Apple Health</span>
+          </div>
+        </div>
+
+        <!-- Badge pills -->
+        <div class="act-badge-row">
+          <div class="act-badge-pill">
+            <span class="act-badge-pill-num orange">6</span>
+            <span class="act-badge-pill-lbl">day streak</span>
+          </div>
+          <div class="act-badge-pill">
+            <span class="act-badge-pill-num">12</span>
+            <span class="act-badge-pill-lbl">wks active</span>
+          </div>
+          <div class="act-badge-pill">
+            <span class="act-badge-pill-num">83</span>
+            <span class="act-badge-pill-lbl">workouts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini grid (last 4 wks, tappable → scrolls to full) -->
+      <div id="ms-mini-activity">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+          <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#C5BDB6;">Last 4 weeks</div>
+          <div style="display:flex;align-items:center;gap:3px;">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M4 2l4 4-4 4" stroke="#C5BDB6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+        </div>
+        <div id="ms-mini-grid-container"><div class="ms-mini-grid-row"><div class="ms-mini-wl">W9</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div></div></div><div class="ms-mini-grid-row"><div class="ms-mini-wl">W10</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-mini-grid-row"><div class="ms-mini-wl">W11</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(160, 152, 144);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-mini-grid-row"><div class="ms-mini-wl">W12</div><div class="ms-mini-days"><div class="ms-mini-day" style="background: rgb(28, 23, 20);"></div><div class="ms-mini-day" style="background: rgb(28, 23, 20);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(228, 90, 60);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div><div class="ms-mini-day" style="background: rgb(237, 231, 224);"></div></div></div></div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;padding:6px 0 4px;">
+          <span style="font-size:10px;color:#C5BDB6;font-weight:600;">See all 12 weeks</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l.01 8M2 6l3 3 3-3" stroke="#C5BDB6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </div>
+      </div>
+
+      <!-- Full 12-week grid (scroll target) -->
+      <div id="ms-full-activity" style="padding: 0 20px 40px; margin-top: 8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ABA39B;">Activity · 12 Weeks</div>
+          <div style="font-size:10px;color:#ABA39B;font-weight:500;">83 workouts</div>
+        </div>
+        <div class="ms-grid-hdrs">
+          <div class="ms-gh">M</div><div class="ms-gh">T</div><div class="ms-gh">W</div>
+          <div class="ms-gh">T</div><div class="ms-gh">F</div><div class="ms-gh">S</div><div class="ms-gh">S</div>
+        </div>
+        <div class="ms-act-grid" id="ms-full-grid"><div class="ms-agr"><div class="ms-awl">W1</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W2</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W3</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W4</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W5</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W6</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W7</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W8</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W9</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(138, 132, 127);"></div></div></div><div class="ms-agr"><div class="ms-awl">W10</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W11</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div><div class="ms-agr"><div class="ms-awl">W12</div><div class="ms-ads"><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(28, 23, 20);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(228, 90, 60);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div><div class="ms-ad" style="background: rgb(237, 231, 224);"></div></div></div></div>
+      </div>
+
+    </div><!-- end ms-scroll -->
+
+    <div class="tabbar"><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path><path d="M8 20v-7h6v7" stroke="#C5BDB6" stroke-width="1.6" stroke-linejoin="round"></path></svg></div><div class="tl">Home</div></div><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="15" rx="3" stroke="#C5BDB6" stroke-width="1.6"></rect><path d="M7 2v4M15 2v4M3 9h16" stroke="#C5BDB6" stroke-width="1.6" stroke-linecap="round"></path><circle cx="11" cy="14" r="1.2" fill="#C5BDB6"></circle></svg></div><div class="tl">Schedule</div></div><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="#C5BDB6" stroke-width="1.6"></circle><path d="M8.5 8.5l5 2.5-5 2.5V8.5z" fill="#C5BDB6"></path></svg></div><div class="tl">Workout</div></div><div class="ti"><div class="tic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="3.5" stroke="#1C1714" stroke-width="1.6"></circle><path d="M4 19c0-3.866 3.134-7 7-7h.5c3.866 0 6.5 3.134 6.5 7" stroke="#1C1714" stroke-width="1.6" stroke-linecap="round"></path></svg></div><div class="tl" style="color:#1C1714;">Profile</div></div></div>
+  </div>
+</div>
+
+
+<script>
+const allWeeks = [
+  [1,1,0,1,1,0,1],[1,0,1,1,1,0,0],[1,1,0,1,0,0,1],[0,1,0,1,1,0,0],
+  [1,1,0,0,1,0,1],[1,0,1,1,1,0,0],[1,1,0,1,0,0,0],[1,1,0,1,1,0,0],
+  [0,1,0,1,1,0,1],[1,1,0,1,0,1,0],[1,1,0,1,1,0,0],[1,1,0,-1,0,0,0]
+];
+const miniWkLabels = ['W9','W10','W11','W12'];
+
+function buildMiniGrid(containerId) {
+  const container = document.getElementById(containerId);
+  allWeeks.slice(-4).forEach((week, wi) => {
+    const row = document.createElement('div');
+    row.className = 'ms-mini-grid-row';
+    const lbl = document.createElement('div');
+    lbl.className = 'ms-mini-wl';
+    lbl.textContent = miniWkLabels[wi];
+    row.appendChild(lbl);
+    const days = document.createElement('div');
+    days.className = 'ms-mini-days';
+    week.forEach(v => {
+      const d = document.createElement('div');
+      d.className = 'ms-mini-day';
+      d.style.background = v === -1 ? '#E45A3C' : v === 1 ? (wi < 3 ? '#A09890' : '#1C1714') : '#EDE7E0';
+      days.appendChild(d);
+    });
+    row.appendChild(days);
+    container.appendChild(row);
+  });
+}
+
+function buildFullGrid(containerId) {
+  const grid = document.getElementById(containerId);
+  allWeeks.forEach((week, wi) => {
+    const row = document.createElement('div'); row.className = 'ms-agr';
+    const lbl = document.createElement('div'); lbl.className = 'ms-awl';
+    lbl.textContent = `W${wi+1}`; row.appendChild(lbl);
+    const days = document.createElement('div'); days.className = 'ms-ads';
+    week.forEach(v => {
+      const d = document.createElement('div'); d.className = 'ms-ad';
+      d.style.background = v === -1 ? '#E45A3C' : v === 1 ? (wi < 9 ? '#8A847F' : '#1C1714') : '#EDE7E0';
+      days.appendChild(d);
+    });
+    row.appendChild(days); grid.appendChild(row);
+  });
+}
+
+function bindMiniScroll(miniId, scrollId, targetId) {
+  document.getElementById(miniId).addEventListener('click', () => {
+    const scrollEl = document.getElementById(scrollId);
+    const target   = document.getElementById(targetId);
+    const offset   = target.offsetTop - scrollEl.offsetTop - 16;
+    scrollEl.scrollTo({ top: offset, behavior: 'smooth' });
+    setTimeout(() => {
+      target.classList.add('ms-highlight');
+      setTimeout(() => target.classList.remove('ms-highlight'), 1000);
+    }, 450);
+  });
+}
+
+// Profile phone
+buildMiniGrid('profile-mini-grid-container');
+buildFullGrid('profile-full-grid');
+bindMiniScroll('profile-mini-activity', 'scroll-profile', 'profile-full-activity');
+
+// Detail page
+buildMiniGrid('ms-mini-grid-container');
+buildFullGrid('ms-full-grid');
+bindMiniScroll('ms-mini-activity', 'ms-scroll-detail', 'ms-full-activity');
+</script>
+
+
+</body></html>
